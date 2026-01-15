@@ -17,3 +17,18 @@ All IP addresses for all hosts, including those unincorporated yet.
 |172.16.50.2|Edge Router for DMZ Network|
 |172.16.50.3|WAN Accessible Web Server|
 |172.16.50.5|WAN Accessible Log Server|
+
+|LAN/24|Purpose|
+|-|-|
+|172.16.150.2|Edge Router for LAN Network|
+|172.16.150.3|Firewall Connecting LAN and MGMT|
+|172.16.150.50|Workstation in LAN Network|
+|172.16.150.10|Management Device on LAN Network|
+
+|MGMT/28|Purpose|
+|-|-|
+|172.16.200.2|Firewall Connecting MGMT and LAN|
+|172.16.200.10|wazuh Open Source Security Platform|
+|172.16.200.11|Management Device on MGMT Network|
+|172.16.200.12|Certificate Authority|
+
