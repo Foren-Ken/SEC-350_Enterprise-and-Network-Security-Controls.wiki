@@ -10,7 +10,7 @@ All IP addresses for all hosts, including those unincorporated yet.
 |WAN/24|Purpose|
 |-|-|
 |10.0.17.122 |Edge Router for WAN Network |
-|[10.0.17.22](url)|Simulated user accessing the contents of the web server|
+|[10.0.17.22](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Road-Warrior-(RW%E2%80%9001))|Simulated user accessing the contents of the web server|
 
 |DMZ/29|Purpose|
 |-|-|
