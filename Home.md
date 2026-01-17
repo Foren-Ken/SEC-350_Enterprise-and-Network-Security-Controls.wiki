@@ -10,7 +10,7 @@ All IP addresses for all hosts, including those unincorporated yet.
 |WAN/24|Purpose|
 |-|-|
 |10.0.17.122 |Edge Router for WAN Network |
-|10.0.17.22|Simulated user accessing the contents of the web server|
+|[10.0.17.22](url)|Simulated user accessing the contents of the web server|
 
 |DMZ/29|Purpose|
 |-|-|
