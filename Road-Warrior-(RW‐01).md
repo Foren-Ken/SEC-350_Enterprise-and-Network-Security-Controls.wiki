@@ -1,3 +1,6 @@
+# Road Warrior 10.0.17.22
+The Road Warrior (RW) device in the network serves to test and ensure the firewall and router works as expected. To ensure this, the RW device must be properly configured to act as if it were a client to the services provided by the managed network. 
+
 ## Initial Setup of Road Warrior:
 ### ChampUser Password Change
 The default password used for each VM is very similar to one another, due to this and since this is a security class, it is beneficial to change default passwords to new login credentials. This was simply done by utilizing the `passwd` command while logged into ChampUser.  
@@ -10,3 +13,4 @@ Just to ensure I keep my account creation skills sharp. I had used the `adduser`
 
 ### Change of Hostname:
 Using the command `hostnamectl set-hostname rw01-ken` I was successfully able to change the hostname of the device. 
+<img width="507" height="290" alt="image" src="https://github.com/user-attachments/assets/c8cb0b32-1abd-496f-945e-0722820fe767" />
