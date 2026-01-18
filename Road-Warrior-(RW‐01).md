@@ -33,4 +33,9 @@ Ensure to only use two spaces on each indent upwards. Sometimes tabbing may caus
 |Value|Purpose|
 |-|-|
 |network:|The start of all netplans to verify that is going to be used for networking|
-|||
+|version: 2|The current version of netplan used on Xubuntu. This will change as new netplan configurations are released|
+|renderer: NetworkManager|This tells the system which renderer to use to interpret the data through. `NetworkManager` is the default for GUI based Xubuntu systems since it prevents conflicts by having both netplan and `NetworkManager` working together. For GUI-less systems, use the `networkd` renderer instead of `NetworkManager` |
+|ethernets:|This determines the device type. In this case an ethernet connection is being simulated, therefore `ethernets` is used. If this were a simulated wifi connection it would be `wifis`. Bonds, bridges, and vlans are all determined here as well.|
+|ens18:|This is the name of the network device I want to configure. If theres another name to the network device, use that instead. This was determined in step 3.|
+|dhcp: no|I am utilizing a static connection, therefore I am denying a DHCP server from automatically choosing my IP address for me. If I were in a network using DHCP, it would be wise to use `yes` instead of `no`. `true` and `false` are also both valid choices.|
+|addresses:||
