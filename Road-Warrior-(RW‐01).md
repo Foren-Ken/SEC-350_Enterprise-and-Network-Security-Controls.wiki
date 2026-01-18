@@ -53,7 +53,8 @@ To do this, simply change the permissions on the file to 600 (only accessible to
 <img width="762" height="74" alt="image" src="https://github.com/user-attachments/assets/da1d200a-b307-484c-b350-49ceca65b539" />
 
 ### Testing and Verifying Netplan Configuration
-The newly set netplan has not been imitated yet. To do this, simply use the command `sudo netplan try` to "try' the current configuration. When using the "try" argument, it will give a 120 second grace period where if no action is made, it will revert to the previous netplan. This is especially important when configuring remote systems to prevent accidentally shutting one's self out of the device and having to go on-site to fix it. There is also `sudo netplan apply` which instantly changes the netplan without the safety period. 
+The newly set netplan has not been imitated yet. To do this, simply use the command `sudo netplan try` to "try' the current configuration. When using the "try" argument, it will give a 120 second grace period where if no action is made, it will revert to the previous netplan. This is especially important when configuring remote systems to prevent accidentally shutting one's self out of the device and having to go on-site to fix it. There is also `sudo netplan apply` which instantly changes the netplan without the safety period.  
 <img width="639" height="229" alt="image" src="https://github.com/user-attachments/assets/69c59917-eb52-4e8c-a2aa-eae1286d2f1a" />  
+
 Now with the new setup, the network should be usable (assuming no issues had occurred). To confirm the setup worked properly, I had searched for my college's webpage. This had worked, verifying the network setup was done properly. 
 <img width="1268" height="269" alt="image" src="https://github.com/user-attachments/assets/d687df84-aeb7-4863-85a0-0eade6a13aff" />
