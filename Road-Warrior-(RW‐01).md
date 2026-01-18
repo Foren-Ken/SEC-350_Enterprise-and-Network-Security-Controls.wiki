@@ -38,4 +38,11 @@ Ensure to only use two spaces on each indent upwards. Sometimes tabbing may caus
 |ethernets:|This determines the device type. In this case an ethernet connection is being simulated, therefore `ethernets` is used. If this were a simulated wifi connection it would be `wifis`. Bonds, bridges, and vlans are all determined here as well.|
 |ens18:|This is the name of the network device I want to configure. If theres another name to the network device, use that instead. This was determined in step 3.|
 |dhcp: no|I am utilizing a static connection, therefore I am denying a DHCP server from automatically choosing my IP address for me. If I were in a network using DHCP, it would be wise to use `yes` instead of `no`. `true` and `false` are also both valid choices.|
-|addresses:||
+|addresses:|This defines the next line to be a valid address used on the network device.|
+|- 10.0.17.22/24|This is the IP address used for the network device and the CIDR notation|
+|routes:|This specifies that the following 2 spaced in lines are relating to how different addresses will determine it's route|
+|- to: default|This is stating that the default route for all addresses will route to the next next "via" line with an IP address|
+|  via:| This determines where the previously selected IP address(es)will route to|
+|nameserver:|Determines the nameservers which will be used|
+|addresses:|Determines the IP addresses of the nameservers which will be used|
+|- 8.8.8.8|Using google's DNS server as the default name server. Others can easily be used|
