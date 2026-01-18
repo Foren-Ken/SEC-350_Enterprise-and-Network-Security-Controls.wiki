@@ -14,3 +14,9 @@ Just to ensure I keep my account creation skills sharp. I had used the `adduser`
 ### Change of Hostname:
 Using the command `hostnamectl set-hostname rw01-ken` I was successfully able to change the hostname of the device. 
 <img width="507" height="290" alt="image" src="https://github.com/user-attachments/assets/c8cb0b32-1abd-496f-945e-0722820fe767" />
+
+### Defining IP Address
+The virtual machine was not set with the proper static IP to interact with the WAN network. To solve this, multiple steps had to be completed.
+1. Discovering the name of the network device:  
+This was done by reviewing the output of `ip a` to see the name of the device after the device "lo". In this case, the device on the RW01 device is ens18
+<img width="1009" height="250" alt="image" src="https://github.com/user-attachments/assets/05f95bbe-8715-4c80-b074-2d3e874eeab2" />
