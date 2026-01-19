@@ -9,18 +9,18 @@ The following image displays the current map of the managed network.
 All IP addresses for all hosts, including those unincorporated yet.
 |WAN/24|Purpose|
 |-|-|
-|10.0.17.122 |Edge Router for WAN Network |
+|[10.0.17.122](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Firewall-01-(fw01)) |Edge Router for WAN Network |
 |[10.0.17.22](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Road-Warrior-(RW%E2%80%9001))|Simulated user accessing the contents of the web server|
 
 |DMZ/29|Purpose|
 |-|-|
-|172.16.50.2|Edge Router for DMZ Network|
+|[172.16.50.2](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Firewall-01-(fw01))|Edge Router for DMZ Network|
 |172.16.50.3|WAN Accessible Web Server|
 |172.16.50.5|WAN Accessible Log Server|
 
 |LAN/24|Purpose|
 |-|-|
-|172.16.150.2|Edge Router for LAN Network|
+|[172.16.150.2](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Firewall-01-(fw01))|Edge Router for LAN Network|
 |172.16.150.3|Firewall Connecting LAN and MGMT|
 |172.16.150.50|Workstation in LAN Network|
 |172.16.150.10|Management Device on LAN Network|
