@@ -6,6 +6,9 @@ The Firewall 01 device provides both the ability to route and control what types
 |eth1|BC:24:11:20:85:2C|172.16.150.2|LAN Connection|172.16.150.0/24|
 |eth2|BC:24:11:C8:AA:91|172.16.50.2|DMZ Connection|172.16.50.0/29|
 
+Notice that the "Configure" menu within VyOS allows for tab completion. This shows available commands and aids in auto completing. Very handy. 
+
+
 ## Initial Setup of Firewall 01
 ### Network Device Setup
 Due to the virtualization of the firewall01 device, the three network devices must be set up. This was done in the Proxmox "Hardware" tab, adding new "Network Devices" to support the "WAN", "LAN", and "DMZ".
@@ -37,6 +40,15 @@ This viewing is improved when outside the configure area. The `show interfaces` 
 
 ***
 
-To actually set up IP addresses for each of the interfaces, the command `set interfaces ethernet ethX address IPADDRESS/MASK` can be used. 
+To actually set up IP addresses for each of the interfaces, the command `set interfaces ethernet ethX address IPADDRESS/MASK` can be used.   
 <img width="603" height="242" alt="image" src="https://github.com/user-attachments/assets/97901b3a-cb94-49f3-9d59-e3c37805b17f" />
-<img width="720" height="321" alt="image" src="https://github.com/user-attachments/assets/e900aad3-e73b-4c18-945d-10f9d9554a25" />
+<img width="720" height="321" alt="image" src="https://github.com/user-attachments/assets/e900aad3-e73b-4c18-945d-10f9d9554a25" />  
+
+### Gateway and DNS Setup
+Now having these different networks interconnected is great, and should allow for different devices to communicate, but we have no way to route to the internet. The following instructions will solve this issue:  
+The command `set protocols static route 0.0.0.0/0 next-hop 10.0.17.2` within the configure menu allows the VyOS device to send all traffic which has traffic which cannot be accessed via the the adjacent networks ("LAN", "DMZ", or "350-WAN") to be sent to the next router which is closer to the edge boundary between Champlain College's network and the internet.  
+<img width="658" height="53" alt="image" src="https://github.com/user-attachments/assets/a0ff3dfe-8e85-42d9-aa88-ec75cc21c022" />  
+To allow for DNS, the command `set system name-server 10.0.17.2` can be used. Instead of 10.0.17.2, another DNS domain can also be used for an actual network.  
+<img width="426" height="51" alt="image" src="https://github.com/user-attachments/assets/a3ad630d-37c0-4f30-a406-68695b7c6ff6" />  
+To ensure that the setup works, the following ping to google.com uses both the DNS and the default gateway. 
+<img width="719" height="146" alt="image" src="https://github.com/user-attachments/assets/cbccab9d-8741-4b9c-bcaa-3d92e67f8e88" />
