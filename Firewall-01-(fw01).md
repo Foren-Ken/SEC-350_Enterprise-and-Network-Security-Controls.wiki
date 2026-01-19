@@ -1,5 +1,9 @@
 # Firewall 01 10.0.17.122, 172.16.50.2, 172.16.150.2
 The Firewall 01 device provides both the ability to route and control what types of data is transferred. This router sits at the border of the WAN, LAN, and DMZ network, allowing interconnection between all three.
+|Interface Name|MAC Address|IP Address|
+|eth0|BC:24:11:CA:D0:3C|10.0.17.122|
+|eth1|BC:24:11:20:85:2C|172.16.50.2|
+|eth2|BC:24:11:C8:AA:91|172.16.150.2|
 
 ## Initial Setup of Firewall 01
 ### Network Device Setup
@@ -14,3 +18,9 @@ VyOS uses a "Configure", "Commit", "Save", and "Exit" scheme to make changes. To
 4. `save` to save the changes
 5. `exit` to exit the "configure" mode.  
 <img width="392" height="179" alt="image" src="https://github.com/user-attachments/assets/41008c37-6332-4e6a-b33a-f96b155f3b22" />
+
+### Assigning Interfaces 
+VyOS is a routing OS, usually meaning that multiple interfaces will be managed by the same machine. To check which interfaces are currently recognized by the OS, the command `show interaces` within the `configure` mode will display each recognized interface and some information about them. In my case, I have three different listed interfaces.  
+<img width="273" height="322" alt="image" src="https://github.com/user-attachments/assets/b842edc1-0e17-4ca7-89b7-7642c1bbb01c" />  
+Since we are working with static IPs (and a router likely should not have a dynamic IP address) remove dhcp dependency for any interface with the following command `delete interfaces Ethernet ethX address dhcp` where "ethX" is the name of the interface. I did not have this happen, so I did not use this command.  
+
