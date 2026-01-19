@@ -51,4 +51,6 @@ The command `set protocols static route 0.0.0.0/0 next-hop 10.0.17.2` within the
 To allow for DNS, the command `set system name-server 10.0.17.2` can be used. Instead of 10.0.17.2, another DNS domain can also be used for an actual network.  
 <img width="426" height="51" alt="image" src="https://github.com/user-attachments/assets/a3ad630d-37c0-4f30-a406-68695b7c6ff6" />  
 To ensure that the setup works, the following ping to google.com uses both the DNS and the default gateway. 
-<img width="719" height="146" alt="image" src="https://github.com/user-attachments/assets/cbccab9d-8741-4b9c-bcaa-3d92e67f8e88" />
+<img width="719" height="146" alt="image" src="https://github.com/user-attachments/assets/cbccab9d-8741-4b9c-bcaa-3d92e67f8e88" />  
+
+Now the fw01 VyOS device should allow hosts within the DMZ and LAN to route to the internet and each other. 
