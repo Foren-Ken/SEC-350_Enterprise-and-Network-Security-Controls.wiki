@@ -1,6 +1,7 @@
 # Firewall 01 10.0.17.122, 172.16.50.2, 172.16.150.2
 The Firewall 01 device provides both the ability to route and control what types of data is transferred. This router sits at the border of the WAN, LAN, and DMZ network, allowing interconnection between all three.
 |Interface Name|MAC Address|IP Address|
+|-|-|-|
 |eth0|BC:24:11:CA:D0:3C|10.0.17.122|
 |eth1|BC:24:11:20:85:2C|172.16.50.2|
 |eth2|BC:24:11:C8:AA:91|172.16.150.2|
