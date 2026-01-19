@@ -12,4 +12,5 @@ VyOS uses a "Configure", "Commit", "Save", and "Exit" scheme to make changes. To
 2. `set system host-name fw01-ken` to change the hostname of the system
 3. `commit` to actually establish the change
 4. `save` to save the changes
-5. `exit` to exit the "configure" mode.
+5. `exit` to exit the "configure" mode.  
+<img width="392" height="179" alt="image" src="https://github.com/user-attachments/assets/5bcf3c32-d5c1-4761-baee-e1d1cc1dc7a6" />
