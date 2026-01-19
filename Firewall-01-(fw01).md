@@ -24,4 +24,7 @@ VyOS uses a "Configure", "Commit", "Save", and "Exit" scheme to make changes. To
 VyOS is a routing OS, usually meaning that multiple interfaces will be managed by the same machine. To check which interfaces are currently recognized by the OS, the command `show interaces` within the `configure` mode will display each recognized interface and some information about them. In my case, I have three different listed interfaces.  
 <img width="273" height="322" alt="image" src="https://github.com/user-attachments/assets/b842edc1-0e17-4ca7-89b7-7642c1bbb01c" />  
 Since we are working with static IPs (and a router likely should not have a dynamic IP address) remove dhcp dependency for any interface with the following command `delete interfaces Ethernet ethX address dhcp` where "ethX" is the name of the interface. I did not have this happen, so I did not use this command.  
-
+To set a description for each interface, the command `set interfaces Ethernet ethX description "Description"` can be used. This is important for organization and may be represented in logs.  
+<img width="277" height="370" alt="image" src="https://github.com/user-attachments/assets/2158cf4f-c10e-4a76-8d40-7acfe43e8baf" />  
+This viewing is improved when outside the configure area. The `show interfaces` command in the normal terminal show a neatly made table:
+<img width="720" height="180" alt="image" src="https://github.com/user-attachments/assets/e26c1196-488e-40ee-8998-57f83f7ccab7" />
