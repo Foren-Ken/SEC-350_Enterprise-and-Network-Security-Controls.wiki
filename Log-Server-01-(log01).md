@@ -2,7 +2,7 @@
 
 ## Initial Setup of Log Server 01
 ### Setting up network cards:
-This process is to ensure that the device is on the correct network. This is a Proxmox view.  
+This process is to ensure that the device is on the correct network. This is a Proxmox view.   
 <img width="1036" height="235" alt="image" src="https://github.com/user-attachments/assets/55a1672c-1801-4105-8d2b-6bc704d3ac7c" />
 
 ## Creation of accounts:
