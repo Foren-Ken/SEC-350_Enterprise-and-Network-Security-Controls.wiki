@@ -68,4 +68,4 @@ Now with NAT, its a great time to introduce DNS. This configuration will allow t
 1. Luckily, making a rule is not required to allow DNS translation. To start the process, the IP address of the router's net interface must be specified. This interface will be given the role of "listening" and responding to DNS resolution requests. This is done with the following command: `set service dns forwarding listen-address 172.16.50.2`
 2. Now, the allowed addresses which can request for their DNS questions to be resolved must be defined. To do this, the following can be used `set service dns forwarding allow-from 172.16.50.0/29`
 3. Finally, the VyOS firewall just needs confirmation that DNS is being forwarded. This is done with the command `set service dns forwarding system`  
-<img width="625" height="213" alt="image" src="https://github.com/user-attachments/assets/de288ef2-dcaa-477e-9e00-1509171c4e1f" />
+<img width="625" height="207" alt="image" src="https://github.com/user-attachments/assets/3e6f2fdf-5993-4de2-a4b6-9d325004fc94" />
