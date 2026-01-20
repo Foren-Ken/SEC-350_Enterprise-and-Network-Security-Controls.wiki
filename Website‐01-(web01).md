@@ -10,11 +10,11 @@ This process is to ensure that the device is on the correct network. This is a P
 ### Creation of accounts:
 Using the command `adduser kenuser` I was able to create a new user called "kenuser".  
 To make this user have permissions, I had used the command `usermod -aG wheel kenuser`.  
+<img width="401" height="126" alt="image" src="https://github.com/user-attachments/assets/b108b42c-7cd8-46c5-8212-f297d5bf1a54" />
 
 ### Changing Host Name
 The command `hostnamectl set-hostname web01-ken` provided the ability to change the hostname.  
 <img width="565" height="35" alt="image" src="https://github.com/user-attachments/assets/e9bb7bff-6905-4c64-808d-4ed5a3b8ea89" />  
-<img width="401" height="126" alt="image" src="https://github.com/user-attachments/assets/b108b42c-7cd8-46c5-8212-f297d5bf1a54" />
 
 ### Setting up IP Address
 Using the built in wizard for this, found when using the command `nmtui` the IP address, Gateway, and DNS server can be properly configured.   
