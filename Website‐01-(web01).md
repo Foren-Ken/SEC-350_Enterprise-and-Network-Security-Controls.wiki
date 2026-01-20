@@ -17,8 +17,7 @@ The command `hostnamectl set-hostname web01-ken` provided the ability to change 
 <img width="401" height="126" alt="image" src="https://github.com/user-attachments/assets/b108b42c-7cd8-46c5-8212-f297d5bf1a54" />
 
 ### Setting up IP Address
-Using the built in wizard for this, found when using the command `nmtui` the IP address, Gateway, and DNS server can be properly configured.  
-
+Using the built in wizard for this, found when using the command `nmtui` the IP address, Gateway, and DNS server can be properly configured.   
 <img width="571" height="256" alt="image" src="https://github.com/user-attachments/assets/4236faba-6278-4458-8441-40401c71e673" />  
-This successfully allowed me to ping the router.  
+This successfully allowed me to ping the router.   
 <img width="504" height="130" alt="image" src="https://github.com/user-attachments/assets/c2c82b07-b5bc-4a7a-ad61-514df830f9da" />
