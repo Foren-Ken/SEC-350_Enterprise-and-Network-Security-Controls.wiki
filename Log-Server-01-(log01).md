@@ -11,5 +11,5 @@ To make this user have permissions, I had used the command `usermod -aG wheel ke
 <img width="516" height="60" alt="image" src="https://github.com/user-attachments/assets/f6440d0b-5ed5-4b5f-9da1-cd6a0d683686" />
 
 ## Setting up IP Address
-Using the built in wizard for this, found when using the command `nmtui` the IP address, Gateway, and DNS server can be properly configured.
+Using the built in wizard for this, found when using the command `nmtui` the IP address, Gateway, and DNS server can be properly configured.  
 <img width="600" height="251" alt="image" src="https://github.com/user-attachments/assets/f123cadf-eec7-4fba-8323-fcbe084f6c76" />
