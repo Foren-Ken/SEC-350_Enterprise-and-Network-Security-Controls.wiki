@@ -29,3 +29,9 @@ Httpd allows for websites on Rocky Linux, luckily this is exactly what we want.
  
 2. The service must be started. Enabling should also be done for the service to auto-start. To start the service, the command `systemctl start httpd` should be used. If enabling the service, the command `systemctl enable httpd`    
 <img width="919" height="165" alt="image" src="https://github.com/user-attachments/assets/060ad344-423f-41f3-9252-098cbed518fa" />
+
+## Port Utilization for httpd
+Webservers must use ports to connect to their clients. The firewall on Rocky Linux is very secure by default, requiring express action to enable the required ports:
+1. The firewall in intractable using the command `firewall-cmd`. To open ports, the following command can be used `firewall-cmd --zone=public --add-port={80,443}/tcp`. To add services, which will in turn add the ports required, the following can be done `firewall-cmd --zone=public --add-service={http,https}`. To make these changes permanent, add the flag `--permanent` to the previously mentioned commands. (Interesting note, the public zone is for all connections, yet there is a zone specifically made for a DMZ. I wonder how DMZ and public differs? 🤔 )
+2. To refresh the firewall with the new changes, the command `firewall-cmd --reload` can be used.  
+<img width="761" height="246" alt="image" src="https://github.com/user-attachments/assets/8834f73d-220a-4ade-9d2d-214a55b8dabd" />
