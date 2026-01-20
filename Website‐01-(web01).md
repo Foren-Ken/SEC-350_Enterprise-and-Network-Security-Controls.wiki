@@ -1,4 +1,4 @@
-# Website 172.16.50.3
+# Website-01 172.16.50.3
 This website serves to serve client systems HTTP and HTTPS connections. Possibly other protocols to test out firewall configuration. 
 
 
@@ -21,3 +21,11 @@ Using the built in wizard for this, found when using the command `nmtui` the IP 
 <img width="571" height="256" alt="image" src="https://github.com/user-attachments/assets/4236faba-6278-4458-8441-40401c71e673" />  
 This successfully allowed me to ping the router.   
 <img width="504" height="130" alt="image" src="https://github.com/user-attachments/assets/c2c82b07-b5bc-4a7a-ad61-514df830f9da" />
+
+## Setting up httpd
+Httpd allows for websites on Rocky Linux, luckily this is exactly what we want. 
+1. Installing httpd with the following command `dnf install httpd`.  
+<img width="650" height="113" alt="image" src="https://github.com/user-attachments/assets/32c9b0e2-be20-4baa-b2ec-c45645b05615" />
+ 
+2. The service must be started. Enabling should also be done for the service to auto-start. To start the service, the command `systemctl start httpd` should be used. If enabling the service, the command `systemctl enable httpd`    
+<img width="919" height="165" alt="image" src="https://github.com/user-attachments/assets/060ad344-423f-41f3-9252-098cbed518fa" />
