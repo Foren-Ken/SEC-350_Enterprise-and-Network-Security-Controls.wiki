@@ -16,4 +16,5 @@ The command `hostnamectl set-hostname web01-ken` provided the ability to change 
 <img width="565" height="35" alt="image" src="https://github.com/user-attachments/assets/e9bb7bff-6905-4c64-808d-4ed5a3b8ea89" />  
 <img width="401" height="126" alt="image" src="https://github.com/user-attachments/assets/b108b42c-7cd8-46c5-8212-f297d5bf1a54" />
 
-### 
+### Setting up IP Address
+Using the built in wizard for this, found when using the command `nmtui`. 
