@@ -54,3 +54,12 @@ To ensure that the setup works, the following ping to google.com uses both the D
 <img width="719" height="146" alt="image" src="https://github.com/user-attachments/assets/cbccab9d-8741-4b9c-bcaa-3d92e67f8e88" />  
 
 Now the fw01 VyOS device should allow hosts within the DMZ and LAN to route to the internet and each other. 
+
+## NAT Translation and DNS Forwarding
+While the router works to allow information transfer between hosts in each LAN, cross LAN communication is impossible since NAT is not set up. NAT allows the single IP address which the fw01 device has been given to be "loaned" out to hosts on the network to interact with other networks with. To do this, more configuring is required on the VyOS router:
+1. A rule must be made in the configure menu. In this example, rule 10 will be created with the description "NAT FROM DMZ to WAN". The following command was used: `set nat source rule 10 description "NAT FROM DMZ to WAN"
+2. Choosing the outbound interface, the interface which will be "loaned", required the WAN network to be configured. The following command allows the rule to use the WAN interface for NAT reasons: `set nat source rule 10 outbound-interface name eth0`
+3. The source network has to be configured so that fw01 understand who to allow the "lending" of the IP address to. This is done with the following command: `set nat source rule 10 source address 172.16.50.0/29` which allows the entirety of the network to borrow the address. 
+4. To finally tell fw01 what you plan on doing, the following command states that the rule will be used to masquerade for the DMZ network. The command `set nat source rule 10 translation address masquerade` is used to convey this. 
+<img width="660" height="238" alt="image" src="https://github.com/user-attachments/assets/2e149d51-ad1b-4f28-90db-75f6fd859219" />
+
