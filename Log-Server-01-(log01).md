@@ -5,11 +5,27 @@
 This process is to ensure that the device is on the correct network. This is a Proxmox view.   
 <img width="1036" height="235" alt="image" src="https://github.com/user-attachments/assets/55a1672c-1801-4105-8d2b-6bc704d3ac7c" />
 
-## Creation of accounts:
+### Creation of accounts:
 Using the command adduser kenuser I was able to create a new user called "kenuser".  
 To make this user have permissions, I had used the command `usermod -aG wheel kenuser`.  
 <img width="516" height="60" alt="image" src="https://github.com/user-attachments/assets/f6440d0b-5ed5-4b5f-9da1-cd6a0d683686" />
 
-## Setting up IP Address
+### Setting up IP Address
 Using the built in wizard for this, found when using the command `nmtui` the IP address, Gateway, and DNS server can be properly configured.  
 <img width="600" height="251" alt="image" src="https://github.com/user-attachments/assets/f123cadf-eec7-4fba-8323-fcbe084f6c76" />
+
+## Setting Up rsyslog
+rsyslog is a server logging software which allows the forwarding of log messages. 
+### Installing rsyslog
+1. The command `dnf install rsyslog` installs the software.  
+<img width="633" height="115" alt="image" src="https://github.com/user-attachments/assets/a8d40937-7dfe-4a86-ae51-f77e689f6d3c" />   
+
+2. Start the rsyslog service. This is done with the command `systemctl start rsyslog`   
+
+3. Allow the required ports for the service. This is done using the command `firewall-cmd --zone=public --add-port=514/{udp,tcp} --permanent`    
+<img width="757" height="48" alt="image" src="https://github.com/user-attachments/assets/0ded20ba-c5a5-4cc5-8c2e-aef4676c7513" />  
+
+4. Access the logs for rsyslog at `/etc/rsyslog.conf` and uncomment the messages related to port 514. The two are highlighted below: 
+<img width="494" height="155" alt="image" src="https://github.com/user-attachments/assets/852cbf10-61b3-4d3d-99d3-904ab66925e9" />  
+
+5. Restart the rsyslog status. This is done by using the command `systemctl restart rsyslog`
