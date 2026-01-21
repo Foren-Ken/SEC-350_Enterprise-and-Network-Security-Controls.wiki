@@ -53,3 +53,4 @@ To test the config to see if it worked, the following can be done:
 1. Start actively looking into the `/var/log/messages` file using the command `tail -f /var/log/message` 
 2. Use the command `logger -t test RANDOMTEXTFROMWEB01TOLOG01` to create a log to be sent over
 3. Check if the message made it through in the log01 updating log view. 
+<img width="487" height="142" alt="image" src="https://github.com/user-attachments/assets/f491767d-1a11-403b-a5e6-dae25185a1e9" />
