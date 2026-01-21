@@ -58,3 +58,13 @@ The newly set netplan has not been imitated yet. To do this, simply use the comm
 
 Now with the new setup, the network should be usable (assuming no issues had occurred). To confirm the setup worked properly, I had searched for my college's webpage. This had worked, verifying the network setup was done properly. 
 <img width="1268" height="269" alt="image" src="https://github.com/user-attachments/assets/d687df84-aeb7-4863-85a0-0eade6a13aff" />
+
+## Static Route Setup:
+To make a static route to the router located at 10.0.17.122, the following change can be made to the netplan yaml file:
+route:  
+`-to: default`  
+`via: 10.0.17.2`   
+`to: 172.16.50.0/29` <--- Change Located Here  
+`via: 10.0.17.122` <--- Change Located Here  
+These changes result in a static route being made as an exception to the default.  
+<img width="549" height="386" alt="image" src="https://github.com/user-attachments/assets/c9ad469a-afb4-47d9-8ffa-1d67ac2fad98" />
