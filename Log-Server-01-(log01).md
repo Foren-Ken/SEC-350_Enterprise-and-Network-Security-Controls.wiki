@@ -25,7 +25,9 @@ rsyslog is a server logging software which allows the forwarding of log messages
 3. Allow the required ports for the service. This is done using the command `firewall-cmd --zone=public --add-port=514/{udp,tcp} --permanent`    
 <img width="757" height="48" alt="image" src="https://github.com/user-attachments/assets/0ded20ba-c5a5-4cc5-8c2e-aef4676c7513" />  
 
-4. Access the logs for rsyslog at `/etc/rsyslog.conf` and uncomment the messages related to port 514. The two are highlighted below: 
+4. Restart the firewall with the command `firewall-cmd --reload`
+
+5. Access the logs for rsyslog at `/etc/rsyslog.conf` and uncomment the messages related to port 514. The two are highlighted below: 
 <img width="494" height="155" alt="image" src="https://github.com/user-attachments/assets/852cbf10-61b3-4d3d-99d3-904ab66925e9" />  
 
-5. Restart the rsyslog status. This is done by using the command `systemctl restart rsyslog`
+6. Restart the rsyslog status. This is done by using the command `systemctl restart rsyslog`
