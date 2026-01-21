@@ -41,8 +41,11 @@ This viewing is improved when outside the configure area. The `show interfaces` 
 ***
 
 To actually set up IP addresses for each of the interfaces, the command `set interfaces ethernet ethX address IPADDRESS/MASK` can be used.   
-<img width="603" height="242" alt="image" src="https://github.com/user-attachments/assets/97901b3a-cb94-49f3-9d59-e3c37805b17f" />
-<img width="720" height="321" alt="image" src="https://github.com/user-attachments/assets/e900aad3-e73b-4c18-945d-10f9d9554a25" />  
+<img width="603" height="242" alt="image" src="https://github.com/user-attachments/assets/97901b3a-cb94-49f3-9d59-e3c37805b17f" /> <--- Mistake here   
+
+eth1 would not be used for both the `172.16.150.2/24` and `172.16.50.2/29` addresses . To remove addresses from interfaces, use the command `delete interfaces ethernet ethX address IPADDRESS/MASK`
+
+<img width="720" height="321" alt="image" src="https://github.com/user-attachments/assets/e900aad3-e73b-4c18-945d-10f9d9554a25" />
 
 ### Gateway and DNS Setup
 Now having these different networks interconnected is great, and should allow for different devices to communicate, but we have no way to route to the internet. The following instructions will solve this issue:  
