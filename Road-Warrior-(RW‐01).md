@@ -60,8 +60,8 @@ Now with the new setup, the network should be usable (assuming no issues had occ
 <img width="1268" height="269" alt="image" src="https://github.com/user-attachments/assets/d687df84-aeb7-4863-85a0-0eade6a13aff" />
 
 ## Static Route Setup:
-To make a static route to the router located at 10.0.17.122, the following change can be made to the netplan yaml file:
-route:  
+To make a static route to the router located at 10.0.17.122, the following change can be made to the netplan yaml file:  
+`route:`  
 `-to: default`  
 `via: 10.0.17.2`   
 `to: 172.16.50.0/29` <--- Change Located Here  
