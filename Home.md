@@ -16,7 +16,7 @@ All IP addresses for all hosts, including those unincorporated yet.
 |-|-|
 |[172.16.50.2](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Firewall-01-(fw01))|Edge Router for DMZ Network|
 |[172.16.50.3](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Website%E2%80%9001-(web01))|WAN Accessible Web Server|
-|172.16.50.5|WAN Accessible Log Server|
+|[172.16.50.5](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Website%E2%80%9001-(web01))|WAN Accessible Log Server|
 
 |LAN/24|Purpose|
 |-|-|
