@@ -35,3 +35,19 @@ Webservers must use ports to connect to their clients. The firewall on Rocky Lin
 1. The firewall in intractable using the command `firewall-cmd`. To open ports, the following command can be used `firewall-cmd --zone=public --add-port={80,443}/tcp`. To add services, which will in turn add the ports required, the following can be done `firewall-cmd --zone=public --add-service={http,https}`. To make these changes permanent, add the flag `--permanent` to the previously mentioned commands. (Interesting note, the public zone is for all connections, yet there is a zone specifically made for a DMZ. I wonder how DMZ and public differs? 🤔 )
 2. To refresh the firewall with the new changes, the command `firewall-cmd --reload` can be used.  
 <img width="761" height="246" alt="image" src="https://github.com/user-attachments/assets/8834f73d-220a-4ade-9d2d-214a55b8dabd" />
+
+## rsyslog Setup
+Setting up rsyslog to send log information automatically to the log server serves to protect the trail of evidence. To do that, the following steps should be followed:
+1. `dnf install rsyslog` to install the software
+2. `systemctl start rsyslog` to start the service
+3. `systemctl enable rsyslog` this may not work, it did not for me, but it ensure that it starts on boot.
+4. `systemctl status rsyslog` to check if its working properly.
+5. `nano /etc/rsyslog.d/sec350.conf`
+6. `user.notice @172.16.50.5` to send over the rsyslog data to the log server using UDP (using @@ uses TCP).  
+<img width="780" height="110" alt="image" src="https://github.com/user-attachments/assets/e0d769ba-d44f-4f35-acba-1e7f433a6cd5" />   
+
+7. Exit the file, and restart rsyslog with the command `systemctl restart rsyslog`  
+
+## Testing rsyslog
+To test the config to see if it worked, the following can be done:
+1. 
