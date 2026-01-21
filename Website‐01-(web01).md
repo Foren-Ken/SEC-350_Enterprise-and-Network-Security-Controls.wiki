@@ -49,5 +49,7 @@ Setting up rsyslog to send log information automatically to the log server serve
 7. Exit the file, and restart rsyslog with the command `systemctl restart rsyslog`  
 
 ## Testing rsyslog
-To test the config to see if it worked, the following can be done:
-1. 
+To test the config to see if it worked, the following can be done:  
+1. Start actively looking into the `/var/log/messages` file using the command `tail -f /var/log/message` 
+2. Use the command `logger -t test RANDOMTEXTFROMWEB01TOLOG01` to create a log to be sent over
+3. Check if the message made it through in the log01 updating log view. 
