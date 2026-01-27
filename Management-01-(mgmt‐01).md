@@ -22,8 +22,7 @@ This was done by reviewing the output of ip a to see the name of the device afte
 3. Using the currently existing profile, though it is likely that a profile with the same name in the same location with similar information will work, I edit and access the contents to add my desired network info. I had done with with the command nano /etc/netplan/01-network-manager-all.yaml since that is the plan which exists inside the directory for me.
 
 4. Within the file found within the /etc/netplan/ directory. I had placed the following:  
-<img width="912" height="408" alt="image" src="https://github.com/user-attachments/assets/55828032-22c1-4336-8d72-5fe5f1facf49" />  
-Notice that 8.8.8.8 is being used as the name server. This is likely to change as the fw01 device takes this repsonsibility
+<img width="926" height="413" alt="image" src="https://github.com/user-attachments/assets/caddd493-b9d4-48de-9985-75e1bcc13b4f" />
 
 ### Hardening Netplan
 Netplan should really only be accessible to root users due to the value of controlling the data flow (especially the default gateway IP due to how malicious actors can use it).
@@ -33,3 +32,5 @@ To do this, simply change the permissions on the file to 600 (only accessible to
 ### Testing and Verifying Netplan Configuration
 The newly set netplan has not been imitated yet. To do this, simply use the command `sudo netplan try` to "try' the current configuration. When using the "try" argument, it will give a 120 second grace period where if no action is made, it will revert to the previous netplan. This is especially important when configuring remote systems to prevent accidentally shutting one's self out of the device and having to go on-site to fix it. There is also `sudo netplan apply` which instantly changes the netplan without the safety period.
 <img width="755" height="251" alt="image" src="https://github.com/user-attachments/assets/2c91d018-7503-4160-b52a-e7e70737f0dc" />  
+
+### Installing Chrome Remote Desktop
