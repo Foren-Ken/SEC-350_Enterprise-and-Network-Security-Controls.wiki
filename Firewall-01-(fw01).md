@@ -72,8 +72,3 @@ Now with NAT, its a great time to introduce DNS. This configuration will allow t
 2. Now, the allowed addresses which can request for their DNS questions to be resolved must be defined. To do this, the following can be used `set service dns forwarding allow-from 172.16.50.0/29`
 3. Finally, the VyOS firewall just needs confirmation that DNS is being forwarded. This is done with the command `set service dns forwarding system`  
 <img width="625" height="207" alt="image" src="https://github.com/user-attachments/assets/3e6f2fdf-5993-4de2-a4b6-9d325004fc94" />
-
-### Log Update:
-To prevent logs from overlapping, having multiple events happen at exactly the same time, updating the rsyslog.conf file is required. The following highlighted item must be commented out:   
-<img width="715" height="278" alt="image" src="https://github.com/user-attachments/assets/c707af62-b1ca-4e1f-8697-4f3d8fb3f9f5" />  
-Rsyslog must be restarted to ensure this change is applied, this is done with the command `systemctl restart rsyslog`
