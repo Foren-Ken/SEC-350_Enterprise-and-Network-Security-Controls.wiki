@@ -54,3 +54,8 @@ To test the config to see if it worked, the following can be done:
 2. Use the command `logger -t test RANDOMTEXTFROMWEB01TOLOG01` to create a log to be sent over
 3. Check if the message made it through in the log01 updating log view. 
 <img width="487" height="142" alt="image" src="https://github.com/user-attachments/assets/f491767d-1a11-403b-a5e6-dae25185a1e9" />
+
+### Log Update:
+To prevent logs from overlapping, having multiple events happen at exactly the same time, updating the /etc/rsyslog.conf file is required. The following highlighted item must be commented out:   
+<img width="715" height="278" alt="image" src="https://github.com/user-attachments/assets/c707af62-b1ca-4e1f-8697-4f3d8fb3f9f5" />  
+Rsyslog must be restarted to ensure this change is applied, this is done with the command `systemctl restart rsyslog`
