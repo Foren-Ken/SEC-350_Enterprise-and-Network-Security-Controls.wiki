@@ -80,3 +80,4 @@ Like before for the "NAT FROM DMZ to WAN" rule, a new rule must be made for "NAT
 2. Choosing the outbound interface, the interface which will be "loaned", required the WAN network to be configured. The following command allows the rule to use the WAN interface for NAT reasons: `set nat source rule 20 outbound-interface name eth0`
 3. The source network has to be configured so that fw01 understand who to allow the "lending" of the IP address to. This is done with the following command: `set nat source rule 20 source address 172.16.150.0/24` which allows the entirety of the network to borrow the address.
 4. To finally tell fw01 what you plan on doing, the following command states that the rule will be used to masquerade for the DMZ network. The command `set nat source rule 20 translation address masquerade` is used to convey this.
+<img width="632" height="207" alt="image" src="https://github.com/user-attachments/assets/fa42f6dc-df95-4ee4-ae2f-38d9719c6194" />
