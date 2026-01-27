@@ -30,7 +30,14 @@ To do this, simply change the permissions on the file to 600 (only accessible to
 <img width="1100" height="61" alt="image" src="https://github.com/user-attachments/assets/6dda1d49-e56d-4270-9de7-ea79a95c96ee" />
 
 ### Testing and Verifying Netplan Configuration
-The newly set netplan has not been imitated yet. To do this, simply use the command `sudo netplan try` to "try' the current configuration. When using the "try" argument, it will give a 120 second grace period where if no action is made, it will revert to the previous netplan. This is especially important when configuring remote systems to prevent accidentally shutting one's self out of the device and having to go on-site to fix it. There is also `sudo netplan apply` which instantly changes the netplan without the safety period.
+The newly set netplan has not been imitated yet. To do this, simply use the command `sudo netplan try` to "try' the current configuration. When using the "try" argument, it will give a 120 second grace period where if no action is made, it will revert to the previous netplan. This is especially important when configuring remote systems to prevent accidentally shutting one's self out of the device and having to go on-site to fix it. There is also `sudo netplan apply` which instantly changes the netplan without the safety period.  
 <img width="755" height="251" alt="image" src="https://github.com/user-attachments/assets/2c91d018-7503-4160-b52a-e7e70737f0dc" />  
 
 ### Installing Chrome Remote Desktop
+Using the Proxmox noVNC is sometimes a pain, therefore Chrome Remote Desktop can be used to alleviate it. 
+1. Install the Chrome Remote Desktop File. This is done with the command `apt install ./[name of Chrome Remote Desktop Software]  
+<img width="1162" height="191" alt="image" src="https://github.com/user-attachments/assets/29c0f274-4154-445a-a2e9-8d04a4eae682" />
+
+2. Using the provided command from Google Chrome Remote Desktop and setting a pin:
+
+3. Open Chrome remote desktop using the app/web browser.
