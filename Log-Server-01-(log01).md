@@ -35,3 +35,11 @@ rsyslog is a server logging software which allows the forwarding of log messages
 To prevent logs from overlapping, having multiple events happen at exactly the same time, updating the /etc/rsyslog.conf file is required. The following highlighted item must be commented out:   
 <img width="596" height="122" alt="image" src="https://github.com/user-attachments/assets/5dda7204-2480-46a1-850a-af897a0f23ba" />  
 Rsyslog must be restarted to ensure this change is applied, this is done with the command `systemctl restart rsyslog`
+
+### Log Change:
+We are going to undo the following as we change the logging. Comment out the boxes:
+<img width="494" height="155" alt="image" src="https://github.com/user-attachments/assets/d22a9122-8f4d-4edd-8675-7b36870281d2" />
+
+1. The file located at https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf is going to be used for our server. Install this
+2. Replace the file located at /etc/rsyslog.d with the installed file. This file will automatically create files based on the information being provided by other devices. 
+3. Restart rsyslog and test on Web01 using the logger command.
