@@ -68,3 +68,8 @@ To make a static route to the router located at 10.0.17.122, the following chang
 `via: 10.0.17.122` <--- Change Located Here  
 These changes result in a static route being made as an exception to the default.  
 <img width="549" height="386" alt="image" src="https://github.com/user-attachments/assets/c9ad469a-afb4-47d9-8ffa-1d67ac2fad98" />
+
+## Log Setup:
+To prevent logs from overlapping, having multiple events happen at exactly the same time, updating the rsyslog.conf file is required. The following highlighted item must be commented out:   
+<img width="715" height="278" alt="image" src="https://github.com/user-attachments/assets/1f946579-f798-4891-8657-015b0809350f"     
+Rsyslog must be restarted to ensure this change is applied, this is done with the command `systemctl restart rsyslog`
