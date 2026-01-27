@@ -81,3 +81,6 @@ Like before for the "NAT FROM DMZ to WAN" rule, a new rule must be made for "NAT
 3. The source network has to be configured so that fw01 understand who to allow the "lending" of the IP address to. This is done with the following command: `set nat source rule 20 source address 172.16.150.0/24` which allows the entirety of the network to borrow the address.
 4. To finally tell fw01 what you plan on doing, the following command states that the rule will be used to masquerade for the DMZ network. The command `set nat source rule 20 translation address masquerade` is used to convey this.
 <img width="632" height="207" alt="image" src="https://github.com/user-attachments/assets/fa42f6dc-df95-4ee4-ae2f-38d9719c6194" />
+
+### DNS Forwarding for LAN
+Now with NAT, its a great time to introduce DNS. This configuration will allow the LAN network to be able to learn the addresses from domain names, providing the ability to resolve addresses like google.com into the machine usable address.
