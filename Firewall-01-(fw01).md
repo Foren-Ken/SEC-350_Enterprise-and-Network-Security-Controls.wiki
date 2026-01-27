@@ -77,4 +77,6 @@ Now with NAT, its a great time to introduce DNS. This configuration will allow t
 ### NAT Translation for LAN:
 Like before for the "NAT FROM DMZ to WAN" rule, a new rule must be made for "NAT FROM LAN to WAN"
 1. The rule must be made in the VyOS router, this will use the command `set nat source rule 20 description "NAT FROM LAN to WAN"`.
-2. 
+2. Choosing the outbound interface, the interface which will be "loaned", required the WAN network to be configured. The following command allows the rule to use the WAN interface for NAT reasons: `set nat source rule 20 outbound-interface name eth0`
+3. The source network has to be configured so that fw01 understand who to allow the "lending" of the IP address to. This is done with the following command: `set nat source rule 20 source address 172.16.150.0/24` which allows the entirety of the network to borrow the address.
+4. To finally tell fw01 what you plan on doing, the following command states that the rule will be used to masquerade for the DMZ network. The command `set nat source rule 20 translation address masquerade` is used to convey this.
