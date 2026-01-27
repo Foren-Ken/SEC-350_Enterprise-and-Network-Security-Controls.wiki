@@ -72,3 +72,9 @@ Now with NAT, its a great time to introduce DNS. This configuration will allow t
 2. Now, the allowed addresses which can request for their DNS questions to be resolved must be defined. To do this, the following can be used `set service dns forwarding allow-from 172.16.50.0/29`
 3. Finally, the VyOS firewall just needs confirmation that DNS is being forwarded. This is done with the command `set service dns forwarding system`  
 <img width="625" height="207" alt="image" src="https://github.com/user-attachments/assets/3e6f2fdf-5993-4de2-a4b6-9d325004fc94" />
+
+## Setting up LAN Network:
+### NAT Translation for LAN:
+Like before for the "NAT FROM DMZ to WAN" rule, a new rule must be made for "NAT FROM LAN to WAN"
+1. The rule must be made in the VyOS router, this will use the command `set nat source rule 20 description "NAT FROM LAN to WAN"`.
+2. 
