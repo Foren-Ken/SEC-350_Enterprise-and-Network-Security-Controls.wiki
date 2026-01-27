@@ -71,5 +71,5 @@ These changes result in a static route being made as an exception to the default
 
 ## Log Setup:
 To prevent logs from overlapping, having multiple events happen at exactly the same time, updating the rsyslog.conf file is required. The following highlighted item must be commented out:   
-<img width="715" height="278" alt="image" src="https://github.com/user-attachments/assets/1f946579-f798-4891-8657-015b0809350f"     
+<img width="715" height="278" alt="image" src="https://github.com/user-attachments/assets/c707af62-b1ca-4e1f-8697-4f3d8fb3f9f5" />  
 Rsyslog must be restarted to ensure this change is applied, this is done with the command `systemctl restart rsyslog`
