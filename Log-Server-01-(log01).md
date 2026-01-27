@@ -33,5 +33,5 @@ rsyslog is a server logging software which allows the forwarding of log messages
 6. Restart the rsyslog status. This is done by using the command `systemctl restart rsyslog`
 ### Log Update:
 To prevent logs from overlapping, having multiple events happen at exactly the same time, updating the /etc/rsyslog.conf file is required. The following highlighted item must be commented out:   
-<img width="596" height="122" alt="image" src="https://github.com/user-attachments/assets/5dda7204-2480-46a1-850a-af897a0f23ba" />
+<img width="596" height="122" alt="image" src="https://github.com/user-attachments/assets/5dda7204-2480-46a1-850a-af897a0f23ba" />  
 Rsyslog must be restarted to ensure this change is applied, this is done with the command `systemctl restart rsyslog`
