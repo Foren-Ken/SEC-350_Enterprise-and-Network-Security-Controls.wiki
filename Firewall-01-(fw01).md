@@ -87,4 +87,4 @@ Now with NAT, its a great time to introduce DNS. This configuration will allow t
 1. Luckily, making a rule is not required to allow DNS translation. To start the process, the IP address of the router's net interface must be specified. This interface will be given the role of "listening" and responding to DNS resolution requests. This is done with the following command: `set service dns forwarding listen-address 172.16.150.2`
 2. Now, the allowed addresses which can request for their DNS questions to be resolved must be defined. To do this, the following can be used `set service dns forwarding allow-from 172.16.150.0/24`
 3. The last step we had done before `set service dns forwarding system` does not have to be done since it was already configured.
-<img width="645" height="85" alt="image" src="https://github.com/user-attachments/assets/26c175fb-73e4-40c9-9ce5-4abaf096b05a" />
+<img width="651" height="146" alt="image" src="https://github.com/user-attachments/assets/49019488-96dd-41ee-a832-5acadf41b18c" />
