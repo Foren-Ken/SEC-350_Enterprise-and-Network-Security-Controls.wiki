@@ -88,3 +88,6 @@ Now with NAT, its a great time to introduce DNS. This configuration will allow t
 2. Now, the allowed addresses which can request for their DNS questions to be resolved must be defined. To do this, the following can be used `set service dns forwarding allow-from 172.16.150.0/24`
 3. The last step we had done before `set service dns forwarding system` does not have to be done since it was already configured.
 <img width="651" height="146" alt="image" src="https://github.com/user-attachments/assets/49019488-96dd-41ee-a832-5acadf41b18c" />
+
+## Log Setup
+In the configure, use the command `set system syslog remote 172.16.50.5 facility authpriv level info` to send log info to the log server
