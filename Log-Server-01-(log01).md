@@ -42,4 +42,6 @@ We are going to undo the following as we change the logging. Comment out the box
 
 1. The file located at https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf is going to be used for our server. Install this
 2. Replace the file located at /etc/rsyslog.d with the installed file. This file will automatically create files based on the information being provided by other devices. 
-3. Restart rsyslog and test on Web01 using the logger command.
+3. Create the folder `/var/log/remote-syslog/`
+4. Restart rsyslog and test on Web01 using the logger command.
+5. All logs are now generated within the `/var/log/remote-syslog/` folder. This being separated by device hostname.
