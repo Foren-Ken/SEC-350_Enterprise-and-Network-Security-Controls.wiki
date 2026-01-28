@@ -59,3 +59,5 @@ To test the config to see if it worked, the following can be done:
 To prevent logs from overlapping, having multiple events happen at exactly the same time, updating the /etc/rsyslog.conf file is required. The following highlighted item must be commented out:   
 <img width="596" height="122" alt="image" src="https://github.com/user-attachments/assets/99814528-2eeb-4080-a361-f663b8de2fa3" />  
 Rsyslog must be restarted to ensure this change is applied, this is done with the command `systemctl restart rsyslog`
+In the `/etc/rsyslog.d/sec350.conf` document from earlier, add the line `authpriv.* @172.16.50.5` to allow authorization logs (logins) to be sent to the log server. 
+
