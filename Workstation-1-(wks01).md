@@ -11,6 +11,8 @@ To add the user to the admin group, the command `Add-LocalGroupMember -Group "Ad
 A simple cmdlet can be used to change the host name:   
 `Rename-Computer -NewName "wks01-ken" -Restart`   
 I am unable to take a screenshot of this command since the `-restart` restarts the computer in order for the command to work.  
+<img width="295" height="79" alt="image" src="https://github.com/user-attachments/assets/7d9083b0-9ff0-4552-800a-f4f301ff74c2" />
+
 ### Configuring IP 
 PowerShell truly is an amazing scripting language since it also gives the ability to manipulate IP addresses (quite simply). The following can be done to achieve the desired IP address (changes may need to be made).
 `Get-NetAdapter` allows a user to see what the name of the network adapter is. This is important when setting specific IPs/Mask/Prefix to a network adapter.  
