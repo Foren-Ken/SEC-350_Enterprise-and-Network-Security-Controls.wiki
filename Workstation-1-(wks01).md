@@ -16,7 +16,9 @@ PowerShell truly is an amazing scripting language since it also gives the abilit
 `Get-NetAdapter` allows a user to see what the name of the network adapter is. This is important when setting specific IPs/Mask/Prefix to a network adapter.  
 <img width="839" height="184" alt="image" src="https://github.com/user-attachments/assets/9f7ccb42-5ea2-4a09-9260-d5fb4146448b" />  
 
-With the known network adapter, now the following command can be used:
+With the known network adapter, now the following command can be used:  
 `New-NetIPAddress -InterfaceAlias "[Insert Found Network Adapter Name]" -IpAddress 172.16.150.50 -PrefixLength 24 -DefaultGateway 172.16.150.2`
-<img width="975" height="437" alt="image" src="https://github.com/user-attachments/assets/c514a210-7c35-42f8-822b-6ac9ede8aece" />
-
+<img width="975" height="437" alt="image" src="https://github.com/user-attachments/assets/c514a210-7c35-42f8-822b-6ac9ede8aece" />  
+With this knowledge, the DHCP server can be set up too: 
+`Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddress "172.16.150.2"`
+<img width="774" height="34" alt="image" src="https://github.com/user-attachments/assets/79237caf-a7dd-46b6-bcf7-aec6bd5e53e5" />
