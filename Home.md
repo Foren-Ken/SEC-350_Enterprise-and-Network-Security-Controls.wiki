@@ -23,7 +23,7 @@ All IP addresses for all hosts, including those unincorporated yet.
 |-|-|
 |[172.16.150.2](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Firewall-01-(fw01))|Edge Router for LAN Network|
 |172.16.150.3|Firewall Connecting LAN and MGMT|
-|(172.16.150.50)[https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Workstation-1-(wks01)]|Workstation in LAN Network|
+|[172.16.150.50](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Workstation-1-(wks01))|Workstation in LAN Network|
 |[172.16.150.10](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Website%E2%80%9001-(web01))|Management Device on LAN Network|
 
 |MGMT/28|Purpose|
