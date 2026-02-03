@@ -44,10 +44,12 @@ While the router works to allow information transfer between hosts in each LAN, 
 1. A rule must be made in the configure menu. In this example, rule 10 will be created with the description "NAT FROM MGMT to LAN". The following command was used: `set nat source rule 10 description "NAT FROM MGMT to LAN"`
 2. Choosing the outbound interface, the interface which will be "loaned", required the WAN network to be configured. The following command allows the rule to use the WAN interface for NAT reasons: `set nat source rule 10 outbound-interface name eth0`
 3. The source network has to be configured so that fw01 understand who to allow the "lending" of the IP address to. This is done with the following command: `set nat source rule 10 source address 172.16.200.0/28` which allows the entirety of the network to borrow the address. 
-4. To finally tell fw01 what you plan on doing, the following command states that the rule will be used to masquerade for the DMZ network. The command `set nat source rule 10 translation address masquerade` is used to convey this. 
+4. To finally tell fw01 what you plan on doing, the following command states that the rule will be used to masquerade for the DMZ network. The command `set nat source rule 10 translation address masquerade` is used to convey this.  
+<img width="690" height="113" alt="image" src="https://github.com/user-attachments/assets/d55c55f0-51ad-4615-baac-153bc29be8db" />
 
 ### DNS Forwarding
 Now with NAT, its a great time to introduce DNS. This configuration will allow the MGMT network to be able to learn the addresses from domain names, providing the ability to resolve addresses like google.com into the machine usable address.
 1. Luckily, making a rule is not required to allow DNS translation. To start the process, the IP address of the router's net interface must be specified. This interface will be given the role of "listening" and responding to DNS resolution requests. This is done with the following command: `set service dns forwarding listen-address 172.16.200.2`
 2. Now, the allowed addresses which can request for their DNS questions to be resolved must be defined. To do this, the following can be used `set service dns forwarding allow-from 172.16.200.0/28`
 3. Finally, the VyOS firewall just needs confirmation that DNS is being forwarded. This is done with the command `set service dns forwarding system`  
+<img width="687" height="119" alt="image" src="https://github.com/user-attachments/assets/87094f39-2904-4cec-8520-e51cbeaeb992" />
