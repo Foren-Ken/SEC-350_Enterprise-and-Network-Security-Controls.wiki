@@ -28,7 +28,7 @@ All IP addresses for all hosts, including those unincorporated yet.
 
 |MGMT/28|Purpose|
 |-|-|
-|172.16.200.2|Firewall Connecting MGMT and LAN|
+|[172.16.200.2](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Management-Firewall)|Firewall Connecting MGMT and LAN|
 |172.16.200.10|wazuh Open Source Security Platform|
 |172.16.200.11|Management Device on MGMT Network|
 |172.16.200.12|Certificate Authority|
