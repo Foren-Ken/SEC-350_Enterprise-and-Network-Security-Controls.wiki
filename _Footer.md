@@ -1,0 +1,1 @@
+Don't forget to add `set service ssh port 22` to allow ssh to the router!
