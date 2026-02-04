@@ -59,4 +59,4 @@ Now with NAT, its a great time to introduce DNS. This configuration will allow t
 There are two routers, this one and the edge router. Instead of NATing so many times, we can just have the routers share their routing tables with each other.   The following is simply what is necessary to do so (in the config menu):  
 1. `set protocols rip interface eth0` allows rip to be broadcasted on eht0 (my LAN network)
 2. `set protocols rip network 172.16.200.0/28` to broadcast the DMZ network on rip.  
-<img width="570" height="117" alt="image" src="https://github.com/user-attachments/assets/246c0cbc-0c7d-45ab-82d3-4bfda7a35c76" />
+<img width="578" height="193" alt="image" src="https://github.com/user-attachments/assets/87c57454-4387-49e7-b5c2-2df282fd5b4d" />
