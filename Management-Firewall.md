@@ -38,7 +38,7 @@ While setting this up, it would be good to also set up DNS. This is done with th
 
 The following test was done to confirm both DNS and the default gateway works:  
 <img width="720" height="175" alt="image" src="https://github.com/user-attachments/assets/62dd520f-d535-4724-8802-ddba3e9e20ec" />
-
+<!--
 ### NAT Translation
 While the router works to allow information transfer between hosts in each LAN, cross LAN communication is impossible since NAT is not set up. NAT allows the single IP address which the fw01 device has been given to be "loaned" out to hosts on the network to interact with other networks with. To do this, more configuring is required on the VyOS router:
 1. A rule must be made in the configure menu. In this example, rule 10 will be created with the description "NAT FROM MGMT to LAN". The following command was used: `set nat source rule 10 description "NAT FROM MGMT to LAN"`
@@ -46,6 +46,7 @@ While the router works to allow information transfer between hosts in each LAN, 
 3. The source network has to be configured so that fw01 understand who to allow the "lending" of the IP address to. This is done with the following command: `set nat source rule 10 source address 172.16.200.0/28` which allows the entirety of the network to borrow the address. 
 4. To finally tell fw01 what you plan on doing, the following command states that the rule will be used to masquerade for the DMZ network. The command `set nat source rule 10 translation address masquerade` is used to convey this.  
 <img width="690" height="113" alt="image" src="https://github.com/user-attachments/assets/d55c55f0-51ad-4615-baac-153bc29be8db" />
+--> 
 
 ### DNS Forwarding
 Now with NAT, its a great time to introduce DNS. This configuration will allow the MGMT network to be able to learn the addresses from domain names, providing the ability to resolve addresses like google.com into the machine usable address.
@@ -53,3 +54,9 @@ Now with NAT, its a great time to introduce DNS. This configuration will allow t
 2. Now, the allowed addresses which can request for their DNS questions to be resolved must be defined. To do this, the following can be used `set service dns forwarding allow-from 172.16.200.0/28`
 3. Finally, the VyOS firewall just needs confirmation that DNS is being forwarded. This is done with the command `set service dns forwarding system`  
 <img width="687" height="119" alt="image" src="https://github.com/user-attachments/assets/87094f39-2904-4cec-8520-e51cbeaeb992" />
+
+## Setting up RIP
+There are two routers, this one and the edge router. Instead of NATing so many times, we can just have the routers share their routing tables with each other.   The following is simply what is necessary to do so (in the config menu):  
+1. `set protocols rip interface eth0` allows rip to be broadcasted on eht0 (my LAN network)
+2. `set protocols rip network 172.16.200.0/28` to broadcast the DMZ network on rip.  
+<img width="570" height="117" alt="image" src="https://github.com/user-attachments/assets/246c0cbc-0c7d-45ab-82d3-4bfda7a35c76" />
