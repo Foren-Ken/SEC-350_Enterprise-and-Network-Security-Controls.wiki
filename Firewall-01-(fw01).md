@@ -91,3 +91,10 @@ Now with NAT, its a great time to introduce DNS. This configuration will allow t
 
 ## Log Setup
 In the configure, use the command `set system syslog remote 172.16.50.5 facility authpriv level info` to send log info to the log server
+
+## Setting up RIP
+There are two routers, this one and the mgmt one. Instead of NATing so many times, we can just have the routers share their routing tables with each other.   The following is simply what is necessary to do so (in the config menu):  
+1. `set protocols rip interface eth1` allows rip to be broadcasted on eht1 (my LAN network)
+2. `set protocols rip network 172.16.50.0/29` to broadcast the DMZ network on rip. 
+<img width="518" height="65" alt="image" src="https://github.com/user-attachments/assets/9ca72551-3cd0-45a3-9262-c86f653f1c89" />
+
