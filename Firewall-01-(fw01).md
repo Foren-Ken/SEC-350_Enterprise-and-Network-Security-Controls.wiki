@@ -98,7 +98,8 @@ While it may seem odd to need to make a rule for MGMT (since its not connected) 
 1. The rule must be made in the VyOS router, this will use the command `set nat source rule 30 description "NAT FROM MGMT to WAN"`.
 2. Choosing the outbound interface, the interface which will be "loaned", required the WAN network to be configured. The following command allows the rule to use the WAN interface for NAT reasons: `set nat source rule 30 outbound-interface name eth0`
 3. The source network has to be configured so that fw01 understand who to allow the "lending" of the IP address to. This is done with the following command: `set nat source rule 30 source address 172.16.200.0/28` which allows the entirety of the network to borrow the address.
-4. To finally tell fw01 what you plan on doing, the following command states that the rule will be used to masquerade for the DMZ network. The command `set nat source rule 30 translation address masquerade` is used to convey this.
+4. To finally tell fw01 what you plan on doing, the following command states that the rule will be used to masquerade for the DMZ network. The command `set nat source rule 30 translation address masquerade` is used to convey this.  
+<img width="657" height="132" alt="image" src="https://github.com/user-attachments/assets/4d2f13d5-d11a-4e8e-be06-f1d01ccfc7fc" />
 
 ## Setting up RIP
 There are two routers, this one and the mgmt one. Instead of NATing so many times, we can just have the routers share their routing tables with each other.   The following is simply what is necessary to do so (in the config menu):  
