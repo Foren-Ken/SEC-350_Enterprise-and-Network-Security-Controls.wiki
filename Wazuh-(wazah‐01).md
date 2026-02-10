@@ -53,3 +53,10 @@ At the bottom of the page, an installation link will be provided. This is to be 
 At the very bottom of the document, the required commands to activate the service is shown. Copy and paste them into the terminal connected to the target device and run it to have the client connect to the Wuzah device.  
 <img width="1280" height="145" alt="image" src="https://github.com/user-attachments/assets/02333367-1f10-4ebb-8187-21c3071f8b91" />
  
+### Reading the Data
+Head back to the agents screen and a whole new look will be shown:  
+<img width="357" height="246" alt="image" src="https://github.com/user-attachments/assets/2a9b36f8-d0d4-4d09-8743-17e6fa83a63e" />
+From this dashboard, every device with the Wazuh agent installed will be shown, by clicking on one, more information can be shown about the agent.  
+<img width="1221" height="450" alt="image" src="https://github.com/user-attachments/assets/b598a188-1d8c-4c35-997f-c5d8ee4bbb98" />
+When reviewing each host listed, a similar menu will be shown. This dashboard within the dashboard provides comprehensive info on the client. Look into the "Security Events" to view logs on the device selected:  
+<img width="932" height="456" alt="image" src="https://github.com/user-attachments/assets/b33c1dd4-98bf-4c78-a596-6847625c3339" />
