@@ -25,3 +25,31 @@ To do this, simply change the permissions on the file to 600 (only accessible to
 ### Testing and Verifying Netplan Config
 The newly set netplan has not been imitated yet. To do this, simply use the command `sudo netplan try` to "try' the current configuration. When using the "try" argument, it will give a 120 second grace period where if no action is made, it will revert to the previous netplan. This is especially important when configuring remote systems to prevent accidentally shutting one's self out of the device and having to go on-site to fix it. There is also `sudo netplan apply` which instantly changes the netplan without the safety period.  
 <img width="655" height="176" alt="image" src="https://github.com/user-attachments/assets/36cca6f8-a93d-426b-a755-4f62cd5ca7da" />
+
+## Setting up Wazuh
+### Installation
+Using the command "curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh && sudo bash ./wazuh-install.sh -a -i" allows for the installation of the packages necessary for Wazuh. The -i allows the installer to ignore minimum requirements. 
+<img width="1158" height="133" alt="image" src="https://github.com/user-attachments/assets/47b3d83b-6537-4dd6-9fcf-aa59950d02b3" />
+Once the installation is done, a login will be provided. This allows a user to access the web portal located at the IP of the Wazuh device. 
+<img width="1750" height="668" alt="image" src="https://github.com/user-attachments/assets/53ecd783-3938-4a46-9bd4-9fb65c12bb17" />
+
+### Agent Groups
+To create a group for the agents, the following menu should be looked into:  
+Wazuh Logo -> Management -> Groups  
+<img width="653" height="298" alt="image" src="https://github.com/user-attachments/assets/3df7e225-9aba-45ed-b2a7-84f07bd90369" />  
+From the new page, click the "add new group" button, add a name, then save.    
+<img width="656" height="304" alt="image" src="https://github.com/user-attachments/assets/bd181419-d56a-4151-acae-003e25b8d3e0" />  
+### Agent Deployment  
+(Notice, this requires chkonfig to be installed on Web01 since that will be the target. This will have to also be done for future hosts).   
+<img width="494" height="124" alt="image" src="https://github.com/user-attachments/assets/38ea38d4-4492-476c-8f09-2adbcd6694d6" />  
+
+To deploy an agent, simply head from Wazuh Logo -> Agents   
+<img width="302" height="217" alt="image" src="https://github.com/user-attachments/assets/5df0f264-973c-4971-9883-8e2a64f50525" />  
+For this example, the following configuration was set (though this should match the target device which the agent will be installed onto. Remember the IP is to get back to the Wazuh device):   
+Redhat/CentOS | CentOS6 or Higher | x86_64 Architecture | 172.16.200.10 | Linux  
+<img width="854" height="669" alt="image" src="https://github.com/user-attachments/assets/e47525ad-b131-4c64-9019-b87125c92124" />
+At the bottom of the page, an installation link will be provided. This is to be used on the target device which the agent is expected to be on. Depending on the device, the command will be different.  
+<img width="1632" height="95" alt="image" src="https://github.com/user-attachments/assets/0b438c35-807e-4d52-8555-fde8d5afe13d" />
+At the very bottom of the document, the required commands to activate the service is shown. Copy and paste them into the terminal connected to the target device and run it to have the client connect to the Wuzah device.  
+<img width="1280" height="145" alt="image" src="https://github.com/user-attachments/assets/02333367-1f10-4ebb-8187-21c3071f8b91" />
+ 
