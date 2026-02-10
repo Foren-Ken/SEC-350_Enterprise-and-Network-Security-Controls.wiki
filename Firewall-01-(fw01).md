@@ -130,3 +130,10 @@ This network is far too airgapped, making it very inefficient, so we have to loo
 `set firewall ipv4 name DMZ-to-WAN default-log`
 `set firewall zone WAN from DMZ firewall name DMZ-to-WAN`
 <img width="639" height="272" alt="image" src="https://github.com/user-attachments/assets/722192cb-7489-4473-8d07-a0c60597c70a" />
+
+Allowing WAN to DMZ:
+`set firewall ipv4 name WAN-to-DMZ rule 10`
+`set firewall ipv4 name WAN-to-DMZ rule 10`
+`set firewall ipv4 name WAN-to-DMZ rule 10`
+`set firewall ipv4 name WAN-to-DMZ rule 10`
+`set firewall ipv4 name WAN-to-DMZ rule 10`
