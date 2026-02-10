@@ -107,3 +107,25 @@ There are two routers, this one and the mgmt one. Instead of NATing so many time
 2. `set protocols rip network 172.16.50.0/29` to broadcast the DMZ network on rip. 
 <img width="518" height="65" alt="image" src="https://github.com/user-attachments/assets/9ca72551-3cd0-45a3-9262-c86f653f1c89" />
 
+## Setting up the Firewall
+### Blocking Networks 
+Finally the device will match its name. Each network connected to the fw01 device will now have a firewall associated with it, controlling the flow of traffic between. The following will get us set up with the firewall creation:  
+`set firewall zone WAN`  
+`set firewall zone LAN`  
+`set firewall zone DMZ`
+`set firewall zone WAN member interface eth0`  
+`set firewall zone LAN member interface eth1`  
+`set firewall zone DMZ member interface eth2`  
+<img width="526" height="211" alt="image" src="https://github.com/user-attachments/assets/8bac8408-b0d2-41d7-b7b5-50c12cfc80bb" />  
+Now the firewall is on complete lockdown, meaning that all data is stuck within their own regions. Good thing we don't rely too much on chrome remote desktop. 
+
+### Creating Routes
+This network is far too airgapped, making it very inefficient, so we have to loosen the restraints more. This is how its done: 
+
+`set firewall ipv4 name WAN-to-DMZ default-action drop`
+`set firewall ipv4 name WAN-to-DMZ default-log`
+`set firewall zone DMZ from WAN firewall name WAN-to-DMZ`
+
+`set firewall ipv4 name DMZ-to-WAN default-action drop`
+`set firewall ipv4 name DMZ-to-WAN default-log`
+`set firewall zone WAN from DMZ firewall name DMZ-to-WAN`
