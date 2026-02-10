@@ -60,3 +60,10 @@ From this dashboard, every device with the Wazuh agent installed will be shown, 
 <img width="1221" height="450" alt="image" src="https://github.com/user-attachments/assets/b598a188-1d8c-4c35-997f-c5d8ee4bbb98" />
 When reviewing each host listed, a similar menu will be shown. This dashboard within the dashboard provides comprehensive info on the client. Look into the "Security Events" to view logs on the device selected:  
 <img width="932" height="456" alt="image" src="https://github.com/user-attachments/assets/b33c1dd4-98bf-4c78-a596-6847625c3339" />
+
+### True Location of the Files:
+The info shown by the portal are stored at these locations:
+1. `/var/ossec/` is the parent directory to all the data collected by Wazuh.
+2. `/var/ossec/etc/` contains config files
+3. `/var/ossec/logs` contains logs
+4. `/var/ossec/bin` contains binaries used by agents
