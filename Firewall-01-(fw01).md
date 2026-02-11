@@ -120,6 +120,10 @@ Finally the device will match its name. Each network connected to the fw01 devic
 Now the firewall is on complete lockdown, meaning that all data is stuck within their own regions. Good thing we don't rely too much on chrome remote desktop. 
 
 ### Creating Routes
+Quick Tips:
+`show firewall ipv4 name (NAME) rule (RULE)` provides info about rules.
+`show firewall ipv4 name (NAME)` provides info about the firewall itself. 
+
 This network is far too airgapped, making it very inefficient, so we have to loosen the restraints more. This is how its done: 
 
 `set firewall ipv4 name WAN-to-DMZ default-action drop`
@@ -131,7 +135,7 @@ This network is far too airgapped, making it very inefficient, so we have to loo
 `set firewall zone WAN from DMZ firewall name DMZ-to-WAN`
 <img width="639" height="272" alt="image" src="https://github.com/user-attachments/assets/722192cb-7489-4473-8d07-a0c60597c70a" />
 
-Allowing WAN to DMZ:  
+**Allowing WAN to DMZ:  **
 `set firewall ipv4 name WAN-to-DMZ rule 10 action accept`  
 `set firewall ipv4 name WAN-to-DMZ rule 10 protocol tcp`  
 `set firewall ipv4 name WAN-to-DMZ rule 10 destination port 80`  
@@ -141,14 +145,14 @@ Allowing WAN to DMZ:
 Issue now is that info can get in, but not out.  
 `show firewall ipv4 name WAN-to-DMZ` allows viewing of the ruleset
 
-Allowing DMZ to WAN:  
-`set firewall ipv4 name DMZ-to-WAN rule 10 action accept`  
-`set firewall ipv4 name DMZ-to-WAN rule 10 state established`  
-`set firewall ipv4 name WAN-to-DMZ rule 10 description "Allow response to WAN IF RELATED"`   
+**Allowing DMZ to WAN:  **
+`set firewall ipv4 name DMZ-to-WAN rule 1 action accept`  
+`set firewall ipv4 name DMZ-to-WAN rule 1 state established`  
+`set firewall ipv4 name WAN-to-DMZ rule 1 description "Allow response to WAN IF RELATED"`   
 <img width="679" height="63" alt="image" src="https://github.com/user-attachments/assets/e09cc08d-4d25-4df8-9d89-8962a1298dd3" />
 <img width="720" height="33" alt="image" src="https://github.com/user-attachments/assets/03f07ef2-b08d-452c-a4c9-560622626d7c" />
 
-Allowing DMZ to LAN:
+**Allowing DMZ to LAN:**
 `set firewall ipv4 name DMZ-to-LAN default-action drop`  
 `set firewall ipv4 name DMZ-to-LAN default-log`  
 `set firewall zone LAN from DMZ firewall name DMZ-to-LAN`  
@@ -160,7 +164,12 @@ Allowing DMZ to LAN:
 `set firewall ipv4 name DMZ-to-LAN description "Allow Wazah Agent to Communicate with Wazah Server"`  
 <img width="719" height="257" alt="image" src="https://github.com/user-attachments/assets/1199e880-1aec-426e-ac3e-13243bc42615" />  
 
-Allowing LAN to DMZ:
+**Allowing LAN to DMZ:**
 `set firewall ipv4 name LAN-to-DMZ default-action drop`  
 `set firewall ipv4 name LAN-to-DMZ default-log`  
-`set firewall zone DMZ from LAN firewall name LAN-to-DMZ`  
+`set firewall zone DMZ from LAN firewall name LAN-to-DMZ` 
+
+`set firewall ipv4 name LAN-to-DMZ rule 1 action accept`  
+`set firewall ipv4 name LAN-to-DMZ rule 1 state established`  
+`set firewall ipv4 name LAN-to-DMZ rule 1 description "Allow response to DMZ IF Established"`   
+<img width="719" height="160" alt="image" src="https://github.com/user-attachments/assets/d1f982f5-59ca-49d8-a129-d9137aa8ee59" />
