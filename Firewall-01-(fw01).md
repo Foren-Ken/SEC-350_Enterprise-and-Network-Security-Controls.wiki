@@ -158,11 +158,24 @@ Issue now is that info can get in, but not out.
 `set firewall zone LAN from DMZ firewall name DMZ-to-LAN`  
 
 `set firewall ipv4 name DMZ-to-LAN rule 10 action accept`  
-`set firewall ipv4 name DMZ-to-LAN protocol tcp`  
-`set firewall ipv4 name DMZ-to-LAN destination port 1515,1514`  
-`set firewall ipv4 name DMZ-to-LAN destination address 172.16.200.10`  
-`set firewall ipv4 name DMZ-to-LAN description "Allow Wazah Agent to Communicate with Wazah Server"`  
+`set firewall ipv4 name DMZ-to-LAN rule 10 protocol tcp`  
+`set firewall ipv4 name DMZ-to-LAN rule 10 destination port 1515,1514`  
+`set firewall ipv4 name DMZ-to-LAN rule 10 destination address 172.16.200.10`  
+`set firewall ipv4 name DMZ-to-LAN rule 10 description "Allow Wazah Agent to Communicate with Wazah Server"`  
 <img width="719" height="257" alt="image" src="https://github.com/user-attachments/assets/1199e880-1aec-426e-ac3e-13243bc42615" />  
+
+`set firewall ipv4 name DMZ-to-LAN rule 20 action accept`  
+`set firewall ipv4 name DMZ-to-LAN rule 20 protocol tcp`  
+`set firewall ipv4 name DMZ-to-LAN rule 20 source port 22`  
+`set firewall ipv4 name DMZ-to-LAN rule 20 destination address 172.16.150.10`  
+`set firewall ipv4 name DMZ-to-LAN rule 20 description "Allow mgmt01 to SSH into any device found on this network."`  
+<img width="721" height="296" alt="image" src="https://github.com/user-attachments/assets/17d91c39-af99-49d8-aa9d-e39e2591a74c" />
+
+`set firewall ipv4 name DMZ-to-LAN rule 30 action accept`  
+`set firewall ipv4 name DMZ-to-LAN rule 30 protocol tcp`  
+`set firewall ipv4 name DMZ-to-LAN rule 30 source port 80`  
+`set firewall ipv4 name DMZ-to-LAN rule 30 destination address 172.16.150.50`  
+`set firewall ipv4 name DMZ-to-LAN rule 30 description "Allow wks01 to browse web01."`  
 
 **Allowing LAN to DMZ:**
 `set firewall ipv4 name LAN-to-DMZ default-action drop`  
@@ -173,3 +186,20 @@ Issue now is that info can get in, but not out.
 `set firewall ipv4 name LAN-to-DMZ rule 1 state established`  
 `set firewall ipv4 name LAN-to-DMZ rule 1 description "Allow response to DMZ IF Established"`   
 <img width="719" height="160" alt="image" src="https://github.com/user-attachments/assets/d1f982f5-59ca-49d8-a129-d9137aa8ee59" />
+
+**Allowing LAN to WAN:**
+`set firewall ipv4 name LAN-to-WAN default-action drop`  
+`set firewall ipv4 name LAN-to-WAN default-log`  
+`set firewall zone WAN from LAN firewall name LAN-to-WAN`  
+
+`set firewall ipv4 name LAN-to-WAN rule 1 action accept`  
+<img width="648" height="186" alt="image" src="https://github.com/user-attachments/assets/b81ba5fa-d3c3-4b7c-a6df-083e216d5453" />
+
+**Allowing WAN to LAN:**
+`set firewall ipv4 name WAN-to-LAN default-action drop`  
+`set firewall ipv4 name WAN-to-LAN default-log`  
+`set firewall zone LAN from WAN firewall name WAN-to-LAM`  
+
+`set firewall ipv4 name WAN-to-LAN rule 1 action accept`  
+`set firewall ipv4 name WAN-to-LAN rule 1 state established`  
+<img width="663" height="238" alt="image" src="https://github.com/user-attachments/assets/ec359a90-2541-4b0d-82f5-427c2902006b" />
