@@ -153,6 +153,13 @@ Allowing DMZ to LAN:
 `set firewall ipv4 name DMZ-to-LAN default-log`  
 `set firewall zone LAN from DMZ firewall name DMZ-to-LAN`  
 
+`set firewall ipv4 name DMZ-to-LAN rule 10 action accept`  
+`set firewall ipv4 name DMZ-to-LAN protocol tcp`  
+`set firewall ipv4 name DMZ-to-LAN destination port 1515,1514`  
+`set firewall ipv4 name DMZ-to-LAN destination address 172.16.200.10`  
+`set firewall ipv4 name DMZ-to-LAN description "Allow Wazah Agent to Communicate with Wazah Server"`  
+<img width="719" height="257" alt="image" src="https://github.com/user-attachments/assets/1199e880-1aec-426e-ac3e-13243bc42615" />  
+
 Allowing LAN to DMZ:
 `set firewall ipv4 name LAN-to-DMZ default-action drop`  
 `set firewall ipv4 name LAN-to-DMZ default-log`  
