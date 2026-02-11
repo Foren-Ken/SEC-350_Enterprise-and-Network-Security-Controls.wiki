@@ -147,3 +147,13 @@ Allowing DMZ to WAN:
 `set firewall ipv4 name WAN-to-DMZ rule 10 description "Allow response to WAN IF RELATED"`   
 <img width="679" height="63" alt="image" src="https://github.com/user-attachments/assets/e09cc08d-4d25-4df8-9d89-8962a1298dd3" />
 <img width="720" height="33" alt="image" src="https://github.com/user-attachments/assets/03f07ef2-b08d-452c-a4c9-560622626d7c" />
+
+Allowing DMZ to LAN:
+`set firewall ipv4 name DMZ-to-LAN default-action drop`  
+`set firewall ipv4 name DMZ-to-LAN default-log`  
+`set firewall zone LAN from DMZ firewall name DMZ-to-LAN`  
+
+Allowing LAN to DMZ:
+`set firewall ipv4 name LAN-to-DMZ default-action drop`  
+`set firewall ipv4 name LAN-to-DMZ default-log`  
+`set firewall zone DMZ from LAN firewall name LAN-to-DMZ`  
