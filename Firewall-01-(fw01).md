@@ -139,6 +139,7 @@ Allowing WAN to DMZ:
 `set firewall ipv4 name WAN-to-DMZ rule 10 description "Allow HTTP to DMZ webserver ONLY"`  
 <img width="721" height="274" alt="image" src="https://github.com/user-attachments/assets/7a3e5b53-69cc-4112-bd5e-a8bcbe6d4ca4" />  
 Issue now is that info can get in, but not out.  
+`show firewall ipv4 name WAN-to-DMZ` allows viewing of the ruleset
 
 Allowing DMZ to WAN:  
 `set firewall ipv4 name DMZ-to-WAN rule 10 action accept`  
