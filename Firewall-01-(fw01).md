@@ -131,9 +131,18 @@ This network is far too airgapped, making it very inefficient, so we have to loo
 `set firewall zone WAN from DMZ firewall name DMZ-to-WAN`
 <img width="639" height="272" alt="image" src="https://github.com/user-attachments/assets/722192cb-7489-4473-8d07-a0c60597c70a" />
 
-Allowing WAN to DMZ:
-`set firewall ipv4 name WAN-to-DMZ rule 10`
-`set firewall ipv4 name WAN-to-DMZ rule 10`
-`set firewall ipv4 name WAN-to-DMZ rule 10`
-`set firewall ipv4 name WAN-to-DMZ rule 10`
-`set firewall ipv4 name WAN-to-DMZ rule 10`
+Allowing WAN to DMZ:  
+`set firewall ipv4 name WAN-to-DMZ rule 10 action accept`  
+`set firewall ipv4 name WAN-to-DMZ rule 10 protocol tcp`  
+`set firewall ipv4 name WAN-to-DMZ rule 10 destination port 80`  
+`set firewall ipv4 name WAN-to-DMZ rule 10 destination address 172.16.50.3`  
+`set firewall ipv4 name WAN-to-DMZ rule 10 description "Allow HTTP to DMZ webserver ONLY"`  
+<img width="721" height="274" alt="image" src="https://github.com/user-attachments/assets/7a3e5b53-69cc-4112-bd5e-a8bcbe6d4ca4" />  
+Issue now is that info can get in, but not out.  
+
+Allowing DMZ to WAN:  
+`set firewall ipv4 name DMZ-to-WAN rule 10 action accept`  
+`set firewall ipv4 name DMZ-to-WAN rule 10 state established`  
+`set firewall ipv4 name WAN-to-DMZ rule 10 description "Allow response to WAN IF RELATED"`   
+<img width="679" height="63" alt="image" src="https://github.com/user-attachments/assets/e09cc08d-4d25-4df8-9d89-8962a1298dd3" />
+<img width="720" height="33" alt="image" src="https://github.com/user-attachments/assets/03f07ef2-b08d-452c-a4c9-560622626d7c" />
