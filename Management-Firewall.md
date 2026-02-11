@@ -60,3 +60,30 @@ There are two routers, this one and the edge router. Instead of NATing so many t
 1. `set protocols rip interface eth0` allows rip to be broadcasted on eht0 (my LAN network)
 2. `set protocols rip network 172.16.200.0/28` to broadcast the DMZ network on rip.  
 <img width="558" height="194" alt="image" src="https://github.com/user-attachments/assets/a540709f-b2ec-41f6-9629-4b07fb8ae985" />
+
+## Setting up the Firewall
+`set firewall zone MGMT`
+`set firewall zone LAN`
+`set firewall zone MGMT member interface eth1`
+`set firewall zone LAN member interface eth0`
+
+### LAN to MGMT  
+`set firewall ipv4 name LAN-to-MGMT default-action drop`  
+`set firewall ipv4 name LAN-to-MGMT default-log`  
+`set firewall zone MGMT from LAN firewall name LAN-to-MGMT`  
+`set firewall ipv4 name LAN-to-MGMT rule 10 action accept`  
+`set firewall ipv4 name LAN-to-MGMT rule 10 destination port 1515,1514`  
+`set firewall ipv4 name LAN-to-MGMT rule 10 protocol tcp`  
+`set firewall ipv4 name LAN-to-MGMT rule 10 destination address 172.16.200.10`  
+`set firewall ipv4 name LAN-to-MGMT rule 10 description "Allow Wazuh replies to Wazuh Device`  
+
+
+### MGMT to LAN  
+`set firewall ipv4 name MGMT-to-LAN default-action drop`  
+`set firewall ipv4 name MGMT-to-LAN default-log`  
+`set firewall zone LAN from MGMT firewall name MGMT-to-LAN `  
+`set firewall ipv4 name MGMT-to-LAN rule 20 action accept`  
+`set firewall ipv4 name MGMT-to-LAN rule 20 source port `  
+`set firewall ipv4 name MGMT-to-LAN rule 20 protocol tcp`  
+`set firewall ipv4 name MGMT-to-LAN rule 20 destination address 172.16.150.10`  
+`set firewall ipv4 name MGMT-to-LAN rule 20 description "Allow mgmt01 in LAN to SSH into Wazuh device`  
