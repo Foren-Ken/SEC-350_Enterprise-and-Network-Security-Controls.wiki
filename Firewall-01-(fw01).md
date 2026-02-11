@@ -112,7 +112,7 @@ There are two routers, this one and the mgmt one. Instead of NATing so many time
 Finally the device will match its name. Each network connected to the fw01 device will now have a firewall associated with it, controlling the flow of traffic between. The following will get us set up with the firewall creation:  
 `set firewall zone WAN`  
 `set firewall zone LAN`  
-`set firewall zone DMZ`
+`set firewall zone DMZ`  
 `set firewall zone WAN member interface eth0`  
 `set firewall zone LAN member interface eth1`  
 `set firewall zone DMZ member interface eth2`  
