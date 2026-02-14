@@ -108,7 +108,7 @@ There are two routers, this one and the mgmt one. Instead of NATing so many time
 <img width="518" height="65" alt="image" src="https://github.com/user-attachments/assets/9ca72551-3cd0-45a3-9262-c86f653f1c89" />
 
 ## Setting up the Firewall
-### Blocking Networks 
+### Creating Zones
 Finally the device will match its name. Each network connected to the fw01 device will now have a firewall associated with it, controlling the flow of traffic between. The following will get us set up with the firewall creation:  
 `set firewall zone WAN`  
 `set firewall zone LAN`  
@@ -118,34 +118,73 @@ Finally the device will match its name. Each network connected to the fw01 devic
 `set firewall zone DMZ member interface eth2`  
 <img width="526" height="211" alt="image" src="https://github.com/user-attachments/assets/8bac8408-b0d2-41d7-b7b5-50c12cfc80bb" />  
 Now the firewall is on complete lockdown, meaning that all data is stuck within their own regions. Good thing we don't rely too much on chrome remote desktop. 
+### Creating Firewalls
+Zones allow us to describe to the machine, on a level it understands, which interfaces are what to us. Now with this we can tell the firewall what "routes" should be allowed so we can apply firewall. Luckily, the firewalls and routes are created together:  
+`set firewall ipv4 name [Name describing which zone to the other] default action drop` tells the firewall to block anything without exception.  
+`set firewall ipv4 name [previously chosen name] default-log` telling the firewall when the default action happens, log that it did.  
+`set firewall ipv4 name zone [To Zone] from [From Zone] firewall name [chosen name]` to set which zones are affected by the rule.  
 
-### Creating Routes
+Or a more specific method can be used:
+
+`edit firewall ipv4 name [Name describing which zone to the other]`  
+`set default-action drop`  
+`set default-log`  
+`top` (Returns to the top of the firewall hierarchy)  
+`set firewall zone [to zone] from [from zone] firewall name [firewall name chosen]`  
+<img width="997" height="329" alt="image" src="https://github.com/user-attachments/assets/ee975c92-962b-410e-b5ad-bea447e9b89c" />
+<img width="420" height="530" alt="image" src="https://github.com/user-attachments/assets/5c710d4f-d9ea-4397-bc95-feeb8b5a8727" />
+
+Two being done at once:  
+<img width="998" height="483" alt="image" src="https://github.com/user-attachments/assets/af4ea51e-a802-4a23-ba38-72e305452b5f" />
+
+
+### Creating Rules
 Quick Tips:
-`show firewall ipv4 name (NAME) rule (RULE)` provides info about rules.
-`show firewall ipv4 name (NAME)` provides info about the firewall itself. 
+`show firewall ipv4 name (NAME) rule (RULE)` provides info about rules.   
+`show firewall ipv4 name (NAME)` provides info about the firewall itself.   
+
+Like creating the firewalls, a similar method can be used to create rules.
+`edit firewall ipv4 name [name of firewall]`  
+`edit rule 10`   
+`set X`  
+`set Y`   
+`set Z`
+`up`  
+`edit rule 20`  
+(Same thing as before)  
+`top` can be used to re-navigate to the top of the hierarchy, this allows a new firewall to be accessed. Two `up` can also serve the same in the scenario.  
+<img width="724" height="555" alt="image" src="https://github.com/user-attachments/assets/ab3426a5-02c5-42cf-ab00-c50a9b92f1a5" />
+
+This can be visualized when viewing the results of `show firewall` in the config menu. 
 
 DMZ-to-LAN Rules:
 |#|Specification|
 |-|-|
 |Rule 1| Allow if Connection is Established|
 |Rule 10| Allow if the destination address is 172.10.200.10 and the port destination is either 1515 or 1514/tcp|
+<img width="474" height="406" alt="image" src="https://github.com/user-attachments/assets/277ab4c1-1c02-406e-86df-f4b16e1c4e12" />
 
 DMZ-to-WAN Rules:
 |#|Specification|
 |-|-|
 |Rule 1| Allow if Connection is Established|
+<img width="372" height="200" alt="image" src="https://github.com/user-attachments/assets/e32fb31a-9534-42d9-be19-0114161a6a21" />
 
+***
 
 WAN-to-LAN Rules:
 |#|Specification|
 |-|-|
 |Rule 1|Allow if Connection is Established|
+<img width="379" height="200" alt="image" src="https://github.com/user-attachments/assets/5398e8f3-71a8-4f7a-a431-c8adc25854ab" />
 
 WAN-to-DMZ Rules:
 |#|Specification|
 |-|-|
 |Rule 10|Allow if the target address is 172.16.50.3 and port destination is 80/tcp|
+<img width="474" height="305" alt="image" src="https://github.com/user-attachments/assets/6fe229c1-f5ea-4763-baff-385e258e251a" />
 
+***
 
 LAN-to-DMZ Rules:
 |#|Specification|
@@ -153,8 +192,10 @@ LAN-to-DMZ Rules:
 |Rule 1|Allow if Connection is Established|
 |Rule 10|Allow if destination port is 80/tcp|
 |Rule 20|Allow if source is 172.16.150.10 and destination is 22/tcp|
+<img width="481" height="607" alt="image" src="https://github.com/user-attachments/assets/9e194a3c-021b-4aa9-bfe8-9743acf58fdb" />
 
 LAN-to-WAN Rules:
 |#|Specification|
 |-|-|
 |Rule 1|Allow if Connection is Established|
+<img width="349" height="180" alt="image" src="https://github.com/user-attachments/assets/7aacaeb8-53f4-4fd3-86a7-44be970a943b" />
