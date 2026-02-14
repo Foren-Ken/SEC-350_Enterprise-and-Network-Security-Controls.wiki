@@ -124,82 +124,37 @@ Quick Tips:
 `show firewall ipv4 name (NAME) rule (RULE)` provides info about rules.
 `show firewall ipv4 name (NAME)` provides info about the firewall itself. 
 
-This network is far too airgapped, making it very inefficient, so we have to loosen the restraints more. This is how its done: 
+DMZ-to-LAN Rules:
+|#|Specification|
+|-|-|
+|Rule 1| Allow if Connection is Established|
+|Rule 10| Allow if the destination address is 172.10.200.10 and the port destination is either 1515 or 1514/tcp|
 
-`set firewall ipv4 name WAN-to-DMZ default-action drop`
-`set firewall ipv4 name WAN-to-DMZ default-log`
-`set firewall zone DMZ from WAN firewall name WAN-to-DMZ`
+DMZ-to-WAN Rules:
+|#|Specification|
+|-|-|
+|Rule 1| Allow if Connection is Established|
 
-`set firewall ipv4 name DMZ-to-WAN default-action drop`
-`set firewall ipv4 name DMZ-to-WAN default-log`
-`set firewall zone WAN from DMZ firewall name DMZ-to-WAN`
-<img width="639" height="272" alt="image" src="https://github.com/user-attachments/assets/722192cb-7489-4473-8d07-a0c60597c70a" />
 
-**Allowing WAN to DMZ:  **
-`set firewall ipv4 name WAN-to-DMZ rule 10 action accept`  
-`set firewall ipv4 name WAN-to-DMZ rule 10 protocol tcp`  
-`set firewall ipv4 name WAN-to-DMZ rule 10 destination port 80`  
-`set firewall ipv4 name WAN-to-DMZ rule 10 destination address 172.16.50.3`  
-`set firewall ipv4 name WAN-to-DMZ rule 10 description "Allow HTTP to DMZ webserver ONLY"`  
-<img width="721" height="274" alt="image" src="https://github.com/user-attachments/assets/7a3e5b53-69cc-4112-bd5e-a8bcbe6d4ca4" />  
-Issue now is that info can get in, but not out.  
-`show firewall ipv4 name WAN-to-DMZ` allows viewing of the ruleset
+WAN-to-LAN Rules:
+|#|Specification|
+|-|-|
+|Rule 1|Allow if Connection is Established|
 
-**Allowing DMZ to WAN:  **
-`set firewall ipv4 name DMZ-to-WAN rule 1 action accept`  
-`set firewall ipv4 name DMZ-to-WAN rule 1 state established`  
-`set firewall ipv4 name WAN-to-DMZ rule 1 description "Allow response to WAN IF RELATED"`   
-<img width="679" height="63" alt="image" src="https://github.com/user-attachments/assets/e09cc08d-4d25-4df8-9d89-8962a1298dd3" />
-<img width="720" height="33" alt="image" src="https://github.com/user-attachments/assets/03f07ef2-b08d-452c-a4c9-560622626d7c" />
+WAN-to-DMZ Rules:
+|#|Specification|
+|-|-|
+|Rule 10|Allow if the target address is 172.16.50.3 and port destination is 80/tcp|
 
-**Allowing DMZ to LAN:**
-`set firewall ipv4 name DMZ-to-LAN default-action drop`  
-`set firewall ipv4 name DMZ-to-LAN default-log`  
-`set firewall zone LAN from DMZ firewall name DMZ-to-LAN`  
 
-`set firewall ipv4 name DMZ-to-LAN rule 10 action accept`  
-`set firewall ipv4 name DMZ-to-LAN rule 10 protocol tcp`  
-`set firewall ipv4 name DMZ-to-LAN rule 10 destination port 1515,1514`  
-`set firewall ipv4 name DMZ-to-LAN rule 10 destination address 172.16.200.10`  
-`set firewall ipv4 name DMZ-to-LAN rule 10 description "Allow Wazah Agent to Communicate with Wazah Server"`  
-<img width="719" height="257" alt="image" src="https://github.com/user-attachments/assets/1199e880-1aec-426e-ac3e-13243bc42615" />  
+LAN-to-DMZ Rules:
+|#|Specification|
+|-|-|
+|Rule 1|Allow if Connection is Established|
+|Rule 10|Allow if destination port is 80/tcp|
+|Rule 20|Allow if source is 172.16.150.10 and destination is 22/tcp|
 
-`set firewall ipv4 name DMZ-to-LAN rule 20 action accept`  
-`set firewall ipv4 name DMZ-to-LAN rule 20 protocol tcp`  
-`set firewall ipv4 name DMZ-to-LAN rule 20 source port 22`  
-`set firewall ipv4 name DMZ-to-LAN rule 20 destination address 172.16.150.10`  
-`set firewall ipv4 name DMZ-to-LAN rule 20 description "Allow mgmt01 to SSH into any device found on this network."`  
-<img width="721" height="296" alt="image" src="https://github.com/user-attachments/assets/17d91c39-af99-49d8-aa9d-e39e2591a74c" />
-
-`set firewall ipv4 name DMZ-to-LAN rule 30 action accept`  
-`set firewall ipv4 name DMZ-to-LAN rule 30 protocol tcp`  
-`set firewall ipv4 name DMZ-to-LAN rule 30 source port 80`  
-`set firewall ipv4 name DMZ-to-LAN rule 30 destination address 172.16.150.50`  
-`set firewall ipv4 name DMZ-to-LAN rule 30 description "Allow wks01 to browse web01."`  
-
-**Allowing LAN to DMZ:**
-`set firewall ipv4 name LAN-to-DMZ default-action drop`  
-`set firewall ipv4 name LAN-to-DMZ default-log`  
-`set firewall zone DMZ from LAN firewall name LAN-to-DMZ` 
-
-`set firewall ipv4 name LAN-to-DMZ rule 1 action accept`  
-`set firewall ipv4 name LAN-to-DMZ rule 1 state established`  
-`set firewall ipv4 name LAN-to-DMZ rule 1 description "Allow response to DMZ IF Established"`   
-<img width="719" height="160" alt="image" src="https://github.com/user-attachments/assets/d1f982f5-59ca-49d8-a129-d9137aa8ee59" />
-
-**Allowing LAN to WAN:**
-`set firewall ipv4 name LAN-to-WAN default-action drop`  
-`set firewall ipv4 name LAN-to-WAN default-log`  
-`set firewall zone WAN from LAN firewall name LAN-to-WAN`  
-
-`set firewall ipv4 name LAN-to-WAN rule 1 action accept`  
-<img width="648" height="186" alt="image" src="https://github.com/user-attachments/assets/b81ba5fa-d3c3-4b7c-a6df-083e216d5453" />
-
-**Allowing WAN to LAN:**
-`set firewall ipv4 name WAN-to-LAN default-action drop`  
-`set firewall ipv4 name WAN-to-LAN default-log`  
-`set firewall zone LAN from WAN firewall name WAN-to-LAM`  
-
-`set firewall ipv4 name WAN-to-LAN rule 1 action accept`  
-`set firewall ipv4 name WAN-to-LAN rule 1 state established`  
-<img width="663" height="238" alt="image" src="https://github.com/user-attachments/assets/ec359a90-2541-4b0d-82f5-427c2902006b" />
+LAN-to-WAN Rules:
+|#|Specification|
+|-|-|
+|Rule 1|Allow if Connection is Established|
