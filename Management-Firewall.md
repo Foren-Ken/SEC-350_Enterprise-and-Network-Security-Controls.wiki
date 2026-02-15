@@ -68,22 +68,17 @@ There are two routers, this one and the edge router. Instead of NATing so many t
 `set firewall zone LAN member interface eth0`
 
 ### LAN to MGMT  
-`set firewall ipv4 name LAN-to-MGMT default-action drop`  
-`set firewall ipv4 name LAN-to-MGMT default-log`  
-`set firewall zone MGMT from LAN firewall name LAN-to-MGMT`  
-`set firewall ipv4 name LAN-to-MGMT rule 10 action accept`  
-`set firewall ipv4 name LAN-to-MGMT rule 10 destination port 1515,1514`  
-`set firewall ipv4 name LAN-to-MGMT rule 10 protocol tcp`  
-`set firewall ipv4 name LAN-to-MGMT rule 10 destination address 172.16.200.10`  
-`set firewall ipv4 name LAN-to-MGMT rule 10 description "Allow Wazuh replies to Wazuh Device`  
-
+|#|Rule|
+|-|-|
+|Rule 1|Allow if Established|
+|Rule 10|Allow if destination is 172.16.200.10 and destination is 1515,1514/tcp|
+|Rule 20|Allow if source is 172.16.150.10 and destination address 172.16.200.10 and destination port is 443,22/tcp|
+<img width="359" height="475" alt="image" src="https://github.com/user-attachments/assets/854b2c58-3e19-44df-bd20-3e6608daf6c8" />
 
 ### MGMT to LAN  
-`set firewall ipv4 name MGMT-to-LAN default-action drop`  
-`set firewall ipv4 name MGMT-to-LAN default-log`  
-`set firewall zone LAN from MGMT firewall name MGMT-to-LAN `  
-`set firewall ipv4 name MGMT-to-LAN rule 20 action accept`  
-`set firewall ipv4 name MGMT-to-LAN rule 20 source port `  
-`set firewall ipv4 name MGMT-to-LAN rule 20 protocol tcp`  
-`set firewall ipv4 name MGMT-to-LAN rule 20 destination address 172.16.150.10`  
-`set firewall ipv4 name MGMT-to-LAN rule 20 description "Allow mgmt01 in LAN to SSH into Wazuh device`  
+|#|Rule|
+|-|-|
+|Rule 1|Allow if established|
+|Rule 10|Allow if destination is 172.16.50.0/29|
+|Rule 20|Allow if destination is 172.16.150.0/24|
+<img width="376" height="341" alt="image" src="https://github.com/user-attachments/assets/102bd674-ed88-4736-be31-938aa21017ca" />
