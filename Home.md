@@ -2,8 +2,7 @@ Welcome to the SEC-350_Enterprise-and-Network-Security-Controls wiki!
 
 ### Network Map
 The following image displays the current map of the managed network.  
-![SEC-350 Network Diagram(3)](https://github.com/user-attachments/assets/7da29ad5-965b-44c3-9e07-56041d219aae)
-Note, this will change as the semester goes on. This is due to new hosts connecting and being incorporated.  
+![SEC-350Diagram](https://github.com/user-attachments/assets/c4c1d2b0-b0ab-4082-b8b3-c91ac018e202)
 
 
 ### IP Addresses
