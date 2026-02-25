@@ -18,3 +18,7 @@ The following command was used to move the public key from the mgmt to jump-ken:
 To copy the info to the roadwarrior box, the following was simply done:  
 `scp /home/kenuser/keys/jump-ken kenuser@10.0.17.22:/home/kenuser/keys/`  
 <img width="1322" height="109" alt="image" src="https://github.com/user-attachments/assets/c7863e5a-ab33-4137-b337-f1c8c674c86e" />
+
+## Installing Wazuh:
+After having the file sent over by mgmt01, I was able to normally install it.  
+<img width="1522" height="400" alt="image" src="https://github.com/user-attachments/assets/6758fe82-c712-43b8-9f21-7c2288f4e185" />
