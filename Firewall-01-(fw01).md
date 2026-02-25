@@ -207,9 +207,9 @@ Instead of letting the outside know the IPs within the DMZ, simply setting a rul
 If done correctly, the router will seem like the webserver to the client.   
 <img width="312" height="66" alt="image" src="https://github.com/user-attachments/assets/99bdd69c-e530-4bff-be4a-0b716e22aab0" />  
 
-## Setting port forwarding for jump-ken:
-Similar to before, but with a couple changes:  
-<img width="393" height="237" alt="image" src="https://github.com/user-attachments/assets/2c538cf1-4cf1-4e14-bf55-c95ac313d484" />  
-Since the interaction is not piggybacking off a previous rule like portforwarding for WEB01, we must create a firewall rule which support traffic from WAN to the jumpbox at 172.16.40.4. This is done with the following:  
+## Setting port forwarding for jump-ken   
+Similar to before, but with a couple changes:    
+<img width="393" height="237" alt="image" src="https://github.com/user-attachments/assets/2c538cf1-4cf1-4e14-bf55-c95ac313d484" />   
+Since the interaction is not piggybacking off a previous rule like portforwarding for WEB01, we must create a firewall rule which support traffic from WAN to the jumpbox at 172.16.40.4. This is done with the following:    
 <img width="542" height="162" alt="image" src="https://github.com/user-attachments/assets/28b0f9a0-24d3-47a1-a62f-3c35fbdcaf92" />
 
