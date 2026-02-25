@@ -199,3 +199,10 @@ LAN-to-WAN Rules:
 |-|-|
 |Rule 1|Allow if Connection is Established|
 <img width="349" height="180" alt="image" src="https://github.com/user-attachments/assets/7aacaeb8-53f4-4fd3-86a7-44be970a943b" />
+
+## Setting port forwarding for WEB01:
+Instead of letting the outside know the IPs within the DMZ, simply setting a rule "If anything from WAN wants to use port 80, automatically send them over to the webserver. Also, why let the webserver know anything about the outside network? Might as well make the router seem as if its the source". 
+<img width="400" height="242" alt="image" src="https://github.com/user-attachments/assets/33f3794b-49c4-4e9b-80da-81ed78dfc961" />
+
+If done correctly, the router will seem like the webserver to the client. 
+<img width="312" height="66" alt="image" src="https://github.com/user-attachments/assets/99bdd69c-e530-4bff-be4a-0b716e22aab0" />
