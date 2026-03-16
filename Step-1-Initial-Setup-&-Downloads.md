@@ -17,4 +17,10 @@ Currently nothing is set up. Lets check the interfaces and their MACs.
 
 Using the information, confirm which interface is for each network. Using this information use the following command to assign a name:  
 `set interfaces ethernet ethX description "ABCD"` while in the configure menu.  
-<img width="637" height="125" alt="image" src="https://github.com/user-attachments/assets/eb01b075-9e47-4507-8a2e-dfe5d9bc51cc" />
+<img width="637" height="125" alt="image" src="https://github.com/user-attachments/assets/eb01b075-9e47-4507-8a2e-dfe5d9bc51cc" />  
+  
+To setup IP assignment, the following can be done:  
+`set interfaces ethernet ethX address IPADDRESS/MASK`
+<img width="949" height="143" alt="image" src="https://github.com/user-attachments/assets/812b644e-1574-409a-a5d1-87501f85ef05" />
+<img width="949" height="143" alt="image" src="https://github.com/user-attachments/assets/812b644e-1574-409a-a5d1-87501f85ef05" />
+
