@@ -49,3 +49,12 @@ Now, the outside can be contacted through the router (if everything is working).
 `set source address 172.16.200.0/28`  
 `set translation address masquerade`  
 <img width="600" height="205" alt="image" src="https://github.com/user-attachments/assets/85ae9e16-df9c-401b-be87-4f02ad715e4b" />
+
+`set service dns forwarding listen-address 172.16.50.2`  
+`set service dns forwarding allow-from 172.16.50.0/29`  
+`set service dns forwarding listen-address 172.16.150.2`  
+`set service dns forwarding allow-from 172.16.150.0/24`  
+`set service dns forwarding system`
+<img width="808" height="342" alt="image" src="https://github.com/user-attachments/assets/cd314b9e-348a-4a72-a2ae-6d49a6677f4f" />
+
+## nginx-ken setup:
