@@ -13,7 +13,7 @@ dhcp01 - LAN Based dhcp server using Ubuntu
 ### Step 1: Initial Setup & Downloads
 Details: 
 Travler-Ken, nginx-ken, dhcp-ken, and edge01-ken must be setup. 
-
+[Link](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Step-1-Initial-Setup-&-Downloads)
 
 ### Step 2: Establishment of Firewalls
 Details:
