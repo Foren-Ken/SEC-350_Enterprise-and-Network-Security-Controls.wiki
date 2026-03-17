@@ -57,4 +57,27 @@ Now, the outside can be contacted through the router (if everything is working).
 `set service dns forwarding system`
 <img width="808" height="342" alt="image" src="https://github.com/user-attachments/assets/cd314b9e-348a-4a72-a2ae-6d49a6677f4f" />
 
-## nginx-ken setup:
+### Setting up RIP
+`set protocol rip interface eth1`  
+`set protocol rip network 172.16.50.0/29`  
+<img width="645" height="85" alt="image" src="https://github.com/user-attachments/assets/be50d1ce-3c41-4c1a-9fad-2da31e3f4aa5" />
+
+## nginx-ken setup (Uses Ubuntu) 
+Initial setup:   
+Please review [Road Warrior](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Road-Warrior-(RW%E2%80%9001)#defining-ip-address)'s guide on Ubuntu IP addresses using netplan to set up a static IP.  
+
+`sudo apt install nginx`   
+`sudo systemctl start nginx`   
+`sudo systemctl enable nginx`  
+`sudo firewall-cmd --permanent --add-service=http` or `sudo ufw allow "Nginx HTTP"`  
+<img width="924" height="197" alt="image" src="https://github.com/user-attachments/assets/1e0f4914-cf40-46c3-bb66-ed7f4d283bb1" />
+
+Then review the files located at `/var/ww/html` / `/usr/share/nginx/html`  
+
+## dhcp-ken
+### Setup
+The following guide was referred to: https://medium.com/@sydasif78/setting-up-a-dhcp-server-on-ubuntu-a-guide-for-network-engineer-d620c5d7afb2
+Please review [Road Warrior](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Road-Warrior-(RW%E2%80%9001)#defining-ip-address)'s guide on Ubuntu IP addresses using netplan to set up a static IP.  
+1. Install `isc-dhcp-server` using the command `sudo apt install isc-dhcp-server`
+2. 
+
