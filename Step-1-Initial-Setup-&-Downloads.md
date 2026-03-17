@@ -97,3 +97,25 @@ subnet 172.16.150.0 netmask 255.255.255.0 {
   option domain-name-servers 172.16.150.3;  
 }  
 `
+## Passwordless Login:
+On the MGMT device, the steps listed here should be conducted:  
+https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Jump-Box-(jump%E2%80%90ken)  
+Ensure that the public key is SSHed to web, the private SSHed to traveler.  
+On the Windows device, use the commands (in powershell):
+`Add-WindowsCapability -Online -Name OpenSSH.Client`  
+`Add-WindowsCapability -Online -Name OpenSSH.Server`  
+Restart the computer afterwards.  
+
+Create the key with the following:   
+ssh-keygen -t ed25519 -C "your-label-here"   
+<img width="448" height="117" alt="image" src="https://github.com/user-attachments/assets/a75af15c-cf96-4280-9124-a9067de5f339" />
+
+Using the following to copy the key over:    
+scp location_of_key user@remotehost:location_to_save  
+<img width="848" height="69" alt="image" src="https://github.com/user-attachments/assets/6394b0a1-5833-49bf-9829-4e6bdaf51e42" />
+
+On the server, append the key to the authorized keys list:   exit
+<img width="374" height="76" alt="image" src="https://github.com/user-attachments/assets/936eb049-9367-465b-8634-1a9d0178b0d5" />
+
+I was now able to ssh without trouble
+<img width="438" height="53" alt="image" src="https://github.com/user-attachments/assets/e90e237a-0d9a-4a31-9c68-fb98a69e0b3e" />
