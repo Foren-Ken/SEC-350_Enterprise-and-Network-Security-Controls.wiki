@@ -76,8 +76,24 @@ Then review the files located at `/var/ww/html` / `/usr/share/nginx/html`
 
 ## dhcp-ken
 ### Setup
-The following guide was referred to: https://medium.com/@sydasif78/setting-up-a-dhcp-server-on-ubuntu-a-guide-for-network-engineer-d620c5d7afb2
+The following guide was referred to: https://medium.com/@sydasif78/setting-up-a-dhcp-server-on-ubuntu-a-guide-for-network-engineer-d620c5d7afb2  
 Please review [Road Warrior](https://github.com/Foren-Ken/SEC-350_Enterprise-and-Network-Security-Controls/wiki/Road-Warrior-(RW%E2%80%9001)#defining-ip-address)'s guide on Ubuntu IP addresses using netplan to set up a static IP.  
 1. Install `isc-dhcp-server` using the command `sudo apt install isc-dhcp-server`
-2. 
-
+2. Check installation with `sudo systemctl status isc-dhcp-server`
+3. `sudo nano /etc/dhcp/dhcpd.conf`
+3. Create a backup with `sudo mv /etc/dhcp/dhcpd.conf /etc/dhcp/dhcpd.conf.orig`
+4. Create a config with `sudo nano /etc/dhcp/dhcpd.conf`
+5. The following config can be used:
+`
+default-lease-time 43200;
+max-lease-time 86400;
+option subnet-mask 255.255.255.0;
+option broadcast-address 192.168.100.255;
+option domain-name "local.lan";
+authoritative;
+subnet 192.168.100.0 netmask 255.255.255.0 {
+  range 192.168.100.100 192.168.100.200;
+  option routers 192.168.100.1;
+  option domain-name-servers 192.168.100.1;
+}
+`
