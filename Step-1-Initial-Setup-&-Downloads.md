@@ -85,15 +85,15 @@ Please review [Road Warrior](https://github.com/Foren-Ken/SEC-350_Enterprise-and
 4. Create a config with `sudo nano /etc/dhcp/dhcpd.conf`
 5. The following config can be used:
 `
-default-lease-time 43200;
-max-lease-time 86400;
-option subnet-mask 255.255.255.0;
-option broadcast-address 192.168.100.255;
-option domain-name "local.lan";
-authoritative;
-subnet 192.168.100.0 netmask 255.255.255.0 {
-  range 192.168.100.100 192.168.100.200;
-  option routers 192.168.100.1;
-  option domain-name-servers 192.168.100.1;
-}
+default-lease-time 43200;  
+max-lease-time 86400;  
+option subnet-mask 255.255.255.0;  
+option broadcast-address 172.16.150.255;  
+option domain-name "local.lan";  
+authoritative;  
+subnet 172.16.150.0 netmask 255.255.255.0 {  
+  range 172.16.150.100 172.16.150.150;  
+  option routers 172.16.150.2;  
+  option domain-name-servers 172.16.150.3;  
+}  
 `
