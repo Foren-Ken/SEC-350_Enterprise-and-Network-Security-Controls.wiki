@@ -12,8 +12,7 @@ To setup the hostname, the following can simply be done:
 4. `save`    
 <img width="383" height="146" alt="image" src="https://github.com/user-attachments/assets/f5c7790f-0009-4c83-a750-e0de2233591a" />    
 Upon exiting and logging back in, the following hostname is shown:   
-<img width="283" height="62" alt="image" src="https://github.com/user-attachments/assets/6cae8639-c8fd-4ad4-ad52-b6d4e4bacc9c" />    
-
+<img width="283" height="62" alt="image" src="https://github.com/user-attachments/assets/6cae8639-c8fd-4ad4-ad52-b6d4e4bacc9c" />      
 ### Configuring Gateway, DNS, IP Addresses, RIP, and NAT   
 First step is the initial description of each interface:    
 This is done with the following command syntax `set interfaces ethernet ethX description "Description"`  
@@ -59,4 +58,5 @@ WAN-to-DMZ Requirements:
 3. WAN can get to jump on TCP/22  
 <img width="465" height="243" alt="image" src="https://github.com/user-attachments/assets/02013745-d1d4-48c7-afe0-f29e94827b3c" />  
 <img width="547" height="352" alt="image" src="https://github.com/user-attachments/assets/bac70956-187d-4a46-910a-db6d53dc24be" />  
+<img width="472" height="182" alt="image" src="https://github.com/user-attachments/assets/fc73e0bc-aa90-4d6f-a245-855494ba9076" />
 
