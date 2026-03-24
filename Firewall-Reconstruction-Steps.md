@@ -39,5 +39,8 @@ DNS Forwarding was configured with the following:
 <img width="646" height="67" alt="image" src="https://github.com/user-attachments/assets/5f3269f4-8fe7-4aab-962c-706ecaf4f665" />  
 RIP is simple to set up. The only network mgmt must know is DMZ. To do so, the following was done:   
 <img width="539" height="79" alt="image" src="https://github.com/user-attachments/assets/6c1ba424-6e01-4cd1-a0ed-4f41ef312083" />   
+### Port Forwarding for Nginx:
+<img width="688" height="193" alt="image" src="https://github.com/user-attachments/assets/7b2cccee-92d7-4e58-abd6-0d9504926477" />
+<img width="408" height="207" alt="image" src="https://github.com/user-attachments/assets/873e0f78-299a-41a4-b1f3-dc88b3734e3a" />
 
 ### Configuring Zones With Firewalls
