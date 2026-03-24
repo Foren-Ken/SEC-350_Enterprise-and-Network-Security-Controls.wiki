@@ -3,7 +3,7 @@ Setting up the necessary connections.
 Net0 = WAN  
 Net1 = LAN  
 Net2 = DMZ  
-<img width="647" height="330" alt="image" src="https://github.com/user-attachments/assets/61cd8731-d5bd-4678-8597-d853ef5515cc" />  
+<img width="647" height="330" alt="image" src="https://github.com/user-attachments/assets/61cd8731-d5bd-4678-8597-d853ef5515cc" />   
 ### Setting up Hostname
 To setup the hostname, the following can simply be done:  
 1. `configure`  
@@ -11,6 +11,7 @@ To setup the hostname, the following can simply be done:
 3. `commit`  
 4. `save`    
 <img width="383" height="146" alt="image" src="https://github.com/user-attachments/assets/f5c7790f-0009-4c83-a750-e0de2233591a" />    
+
 Upon exiting and logging back in, the following hostname is shown:   
 <img width="283" height="62" alt="image" src="https://github.com/user-attachments/assets/6cae8639-c8fd-4ad4-ad52-b6d4e4bacc9c" />      
 ### Configuring Gateway, DNS, IP Addresses, RIP, and NAT   
@@ -38,7 +39,7 @@ DNS Forwarding was configured with the following:
 <img width="646" height="67" alt="image" src="https://github.com/user-attachments/assets/5f3269f4-8fe7-4aab-962c-706ecaf4f665" />  
 RIP is simple to set up. The only network mgmt must know is DMZ. To do so, the following was done:   
 <img width="539" height="79" alt="image" src="https://github.com/user-attachments/assets/6c1ba424-6e01-4cd1-a0ed-4f41ef312083" />   
-### Port Forwarding for Nginx:
+## Port Forwarding for Nginx:
 <img width="688" height="193" alt="image" src="https://github.com/user-attachments/assets/7b2cccee-92d7-4e58-abd6-0d9504926477" />
 <img width="408" height="207" alt="image" src="https://github.com/user-attachments/assets/873e0f78-299a-41a4-b1f3-dc88b3734e3a" />
 
@@ -52,11 +53,40 @@ Setting up firewall zone connections:
 <img width="666" height="183" alt="image" src="https://github.com/user-attachments/assets/aebd1ca7-f912-423d-ab71-29459dd4edab" />  
 <img width="652" height="267" alt="image" src="https://github.com/user-attachments/assets/3dd7ae03-7f21-4158-baa9-c838017f47a5" />  
 <img width="657" height="182" alt="image" src="https://github.com/user-attachments/assets/9eec296f-4b3b-45cb-b230-fd6e9e994b91" />  
-WAN-to-DMZ Requirements:  
+### WAN-to-DMZ Requirements:  
 1. Established Allowed Back  
 2. WAN can get to nginx on TCP/80  
 3. WAN can get to jump on TCP/22  
 <img width="465" height="243" alt="image" src="https://github.com/user-attachments/assets/02013745-d1d4-48c7-afe0-f29e94827b3c" />  
 <img width="547" height="352" alt="image" src="https://github.com/user-attachments/assets/bac70956-187d-4a46-910a-db6d53dc24be" />  
 <img width="472" height="182" alt="image" src="https://github.com/user-attachments/assets/fc73e0bc-aa90-4d6f-a245-855494ba9076" />
+
+### DMZ-to-WAN Requirements:
+1. Established Allowed Back  
+2. Nginx can ping any host on the WAN (Before Firewall Set Up Fully)  
+<img width="470" height="210" alt="image" src="https://github.com/user-attachments/assets/2951a226-055e-4e68-bef8-a9161158541f" />
+
+### WAN-to-LAN Requirements:
+1. Established Allowed Back  
+<img width="462" height="134" alt="image" src="https://github.com/user-attachments/assets/f82d2cc3-d2dd-4f34-8bf8-6fba93775f86" />
+
+### LAN-to-WAN Requirements:
+1. Accept All
+<img width="461" height="177" alt="image" src="https://github.com/user-attachments/assets/bd5d69aa-748f-4f36-a669-15e16213084b" />
+
+### DMZ-to-LAN Requirements:
+1. Established Allowed Back
+2. Can TCP/1514,1515 to Wazuh
+<img width="215" height="111" alt="image" src="https://github.com/user-attachments/assets/5d0231f2-ac02-4325-8490-c0c07f585986" />
+<img width="495" height="245" alt="image" src="https://github.com/user-attachments/assets/8f5811e4-4a06-43ac-b46c-0951c8c57967" />
+
+### LAN-to-DMZ Requirements:
+1. Established Allowed Back
+2. tcp/80 allowed to nginx
+3. tcp/22 allowed to all
+4. DMZ from mgmt01
+<img width="467" height="132" alt="image" src="https://github.com/user-attachments/assets/918634a9-524d-44ea-bcd0-42509ad28e15" />  
+<img width="557" height="257" alt="image" src="https://github.com/user-attachments/assets/59ea2821-8a76-4d3a-962d-1826f8e22662" />
+<img width="406" height="98" alt="image" src="https://github.com/user-attachments/assets/0c699eb8-a7d4-4451-be50-ee345fd4d2c7" />
+
 
