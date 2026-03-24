@@ -1,18 +1,18 @@
 ### Network Device Setup
-Setting up the necessary connections.
-Net0 = WAN
-Net1 = LAN
-Net2 = DMZ
-<img width="647" height="330" alt="image" src="https://github.com/user-attachments/assets/61cd8731-d5bd-4678-8597-d853ef5515cc" />
+Setting up the necessary connections.  
+Net0 = WAN  
+Net1 = LAN  
+Net2 = DMZ  
+<img width="647" height="330" alt="image" src="https://github.com/user-attachments/assets/61cd8731-d5bd-4678-8597-d853ef5515cc" />  
 ### Setting up Hostname
 To setup the hostname, the following can simply be done:  
-1. `configure`
-2. `set system host-name edge01-ken`
-3. `commit`
-4. `save`  
-<img width="383" height="146" alt="image" src="https://github.com/user-attachments/assets/f5c7790f-0009-4c83-a750-e0de2233591a" />   
+1. `configure`  
+2. `set system host-name edge01-ken`  
+3. `commit`  
+4. `save`    
+<img width="383" height="146" alt="image" src="https://github.com/user-attachments/assets/f5c7790f-0009-4c83-a750-e0de2233591a" />    
 Upon exiting and logging back in, the following hostname is shown:   
-<img width="283" height="62" alt="image" src="https://github.com/user-attachments/assets/6cae8639-c8fd-4ad4-ad52-b6d4e4bacc9c" />   
+<img width="283" height="62" alt="image" src="https://github.com/user-attachments/assets/6cae8639-c8fd-4ad4-ad52-b6d4e4bacc9c" />    
 
 ### Configuring Gateway, DNS, IP Addresses, RIP, and NAT   
 First step is the initial description of each interface:    
@@ -29,7 +29,7 @@ If all steps were followed, the following should work:
 NAT Rules are necessary to allow the different networks communicate with the outside WAN:  
 <img width="660" height="133" alt="image" src="https://github.com/user-attachments/assets/d5ebcc74-cbda-4cd1-9c05-6111bb93ac78" />   
 <img width="660" height="134" alt="image" src="https://github.com/user-attachments/assets/ab9a05d8-ec41-4f08-8e8c-e8151fefb1e1" />   
-The following shows the same as before:
+The following shows the same as before:  
 <img width="351" height="193" alt="image" src="https://github.com/user-attachments/assets/df2a48b0-dd88-459f-aa1a-fccc2822515b" />    
 DNS Forwarding was configured with the following:     
 `set service dns forwarding listen-address 172.16.50.2`  
@@ -43,4 +43,20 @@ RIP is simple to set up. The only network mgmt must know is DMZ. To do so, the f
 <img width="688" height="193" alt="image" src="https://github.com/user-attachments/assets/7b2cccee-92d7-4e58-abd6-0d9504926477" />
 <img width="408" height="207" alt="image" src="https://github.com/user-attachments/assets/873e0f78-299a-41a4-b1f3-dc88b3734e3a" />
 
-### Configuring Zones With Firewalls
+### Configuring Zones With Firewalls  
+Setting up the initial zones:  
+<img width="556" height="226" alt="image" src="https://github.com/user-attachments/assets/915be902-2f61-48db-abf6-2a1352148892" />   
+Setting up firewall zone connections:  
+<img width="716" height="228" alt="image" src="https://github.com/user-attachments/assets/2cbad8e0-d214-4447-b580-d7fe1a2c1154" />   
+<img width="672" height="156" alt="image" src="https://github.com/user-attachments/assets/054a5995-14fb-499c-828f-4cb90763b4c3" />   
+<img width="654" height="229" alt="image" src="https://github.com/user-attachments/assets/19dc43b4-3a30-432d-ad42-b35ad5e20852" />  
+<img width="666" height="183" alt="image" src="https://github.com/user-attachments/assets/aebd1ca7-f912-423d-ab71-29459dd4edab" />  
+<img width="652" height="267" alt="image" src="https://github.com/user-attachments/assets/3dd7ae03-7f21-4158-baa9-c838017f47a5" />  
+<img width="657" height="182" alt="image" src="https://github.com/user-attachments/assets/9eec296f-4b3b-45cb-b230-fd6e9e994b91" />  
+WAN-to-DMZ Requirements:  
+1. Established Allowed Back  
+2. WAN can get to nginx on TCP/80  
+3. WAN can get to jump on TCP/22  
+<img width="465" height="243" alt="image" src="https://github.com/user-attachments/assets/02013745-d1d4-48c7-afe0-f29e94827b3c" />  
+<img width="547" height="352" alt="image" src="https://github.com/user-attachments/assets/bac70956-187d-4a46-910a-db6d53dc24be" />  
+
