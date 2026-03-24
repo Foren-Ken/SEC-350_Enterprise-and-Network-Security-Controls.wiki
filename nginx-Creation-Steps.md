@@ -1,0 +1,8 @@
+## Initial Setup of Nginx.   
+Creating new user and making sudoer user:    
+<img width="599" height="468" alt="image" src="https://github.com/user-attachments/assets/169eef95-a579-4d5a-9034-c574b174404d" />   
+The netplan has been set up with the following:  
+<img width="793" height="329" alt="image" src="https://github.com/user-attachments/assets/4dbcbeed-2284-42d3-b006-21dae8118638" />  
+The following shows the working network plan:  
+<img width="678" height="162" alt="image" src="https://github.com/user-attachments/assets/1fcc1d2d-20a0-447a-8ad4-3aec8675d168" />  
+
