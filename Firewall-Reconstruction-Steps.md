@@ -37,7 +37,7 @@ DNS Forwarding was configured with the following:
 `set service dns forwarding system`  
 <img width="637" height="99" alt="image" src="https://github.com/user-attachments/assets/9daf06af-ee4a-4f2c-aaca-07f9d793e234" />  
 <img width="646" height="67" alt="image" src="https://github.com/user-attachments/assets/5f3269f4-8fe7-4aab-962c-706ecaf4f665" />  
-RIP is simple to set up. The only network mgmt must know is DMZ. To do so, the following was done:  
-<img width="539" height="79" alt="image" src="https://github.com/user-attachments/assets/6c1ba424-6e01-4cd1-a0ed-4f41ef312083" />  
+RIP is simple to set up. The only network mgmt must know is DMZ. To do so, the following was done:   
+<img width="539" height="79" alt="image" src="https://github.com/user-attachments/assets/6c1ba424-6e01-4cd1-a0ed-4f41ef312083" />   
 
 ### Configuring Zones With Firewalls
