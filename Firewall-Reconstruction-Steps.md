@@ -26,4 +26,4 @@ Now, setting the static routes is necessary. This is to direct traffic by defaul
 <img width="655" height="68" alt="image" src="https://github.com/user-attachments/assets/d57e26f8-8277-42ab-ba09-30a30d5965e7" />  
 If all steps were followed, the following should work:  
 <img width="719" height="166" alt="image" src="https://github.com/user-attachments/assets/5f7d94c5-ecef-4d92-bd1d-a1108d07fc19" />
-
+### Configuring Zones 
