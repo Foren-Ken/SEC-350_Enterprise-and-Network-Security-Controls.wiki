@@ -128,3 +128,6 @@ Setting up firewall zone connections:
 <img width="406" height="98" alt="image" src="https://github.com/user-attachments/assets/0c699eb8-a7d4-4451-be50-ee345fd4d2c7" />  
 
 ### SSH
+SSH is configured with the following commands:  
+`set service ssh port 22`  
+`set service ssh listen-address 172.16.150.2`  
