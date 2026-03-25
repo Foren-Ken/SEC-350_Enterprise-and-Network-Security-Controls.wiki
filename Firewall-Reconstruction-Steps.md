@@ -43,14 +43,15 @@ RIP is simple to set up. The only network mgmt must know is DMZ. To do so, the f
 <img width="688" height="193" alt="image" src="https://github.com/user-attachments/assets/7b2cccee-92d7-4e58-abd6-0d9504926477" />
 <img width="408" height="207" alt="image" src="https://github.com/user-attachments/assets/873e0f78-299a-41a4-b1f3-dc88b3734e3a" />
 
-## Port Forwarding for Jump-Box
-`edit nat destination rule 20`
-`set description SSH->JUMP-KEN`
-`set destination port 22`
-`set inbound-interface name eth0`
-`set protocol tcp`
-`set translation address 172.16.50.4`
-`set translation port 22`
+## Port Forwarding for Jump-Box  
+The following allows for the creation of destination nat rule 20:  
+`edit nat destination rule 20`  
+`set description SSH->JUMP-KEN`  
+`set destination port 22`  
+`set inbound-interface name eth0`  
+`set protocol tcp`  
+`set translation address 172.16.50.4`  
+`set translation port 22`  
 
 
 ### Configuring Zones With Firewalls  
@@ -91,7 +92,7 @@ Setting up firewall zone connections:
 <img width="495" height="245" alt="image" src="https://github.com/user-attachments/assets/8f5811e4-4a06-43ac-b46c-0951c8c57967" />  
 
 ### LAN-to-DMZ Requirements:
-1. Established Allowed Back  
+1. Established Allowed Back   
 2. tcp/80 allowed to nginx  
 3. tcp/22 allowed to all  
 4. DMZ from mgmt01  
