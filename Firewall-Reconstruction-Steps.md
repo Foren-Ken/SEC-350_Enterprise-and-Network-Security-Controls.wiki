@@ -86,10 +86,10 @@ Setting up firewall zone connections:
 <img width="461" height="177" alt="image" src="https://github.com/user-attachments/assets/bd5d69aa-748f-4f36-a669-15e16213084b" />  
 
 ### DMZ-to-LAN Requirements:
-1. Established Allowed Back  
-2. Can TCP/1514,1515 to Wazuh  
-<img width="215" height="111" alt="image" src="https://github.com/user-attachments/assets/5d0231f2-ac02-4325-8490-c0c07f585986" />  
-<img width="495" height="245" alt="image" src="https://github.com/user-attachments/assets/8f5811e4-4a06-43ac-b46c-0951c8c57967" />  
+1. Established Allowed Back   
+2. Can TCP/1514,1515 to Wazuh   
+<img width="215" height="111" alt="image" src="https://github.com/user-attachments/assets/5d0231f2-ac02-4325-8490-c0c07f585986" />   
+<img width="495" height="245" alt="image" src="https://github.com/user-attachments/assets/8f5811e4-4a06-43ac-b46c-0951c8c57967" />   
 
 ### LAN-to-DMZ Requirements:
 1. Established Allowed Back   
