@@ -67,26 +67,28 @@ Setting up firewall zone connections:
 <img width="470" height="210" alt="image" src="https://github.com/user-attachments/assets/2951a226-055e-4e68-bef8-a9161158541f" />
 
 ### WAN-to-LAN Requirements:
-1. Established Allowed Back  
+1. Established Allowed Back    
 <img width="462" height="134" alt="image" src="https://github.com/user-attachments/assets/f82d2cc3-d2dd-4f34-8bf8-6fba93775f86" />
 
 ### LAN-to-WAN Requirements:
-1. Accept All
-<img width="461" height="177" alt="image" src="https://github.com/user-attachments/assets/bd5d69aa-748f-4f36-a669-15e16213084b" />
+1. Accept All  
+<img width="461" height="177" alt="image" src="https://github.com/user-attachments/assets/bd5d69aa-748f-4f36-a669-15e16213084b" />  
 
 ### DMZ-to-LAN Requirements:
-1. Established Allowed Back
-2. Can TCP/1514,1515 to Wazuh
-<img width="215" height="111" alt="image" src="https://github.com/user-attachments/assets/5d0231f2-ac02-4325-8490-c0c07f585986" />
-<img width="495" height="245" alt="image" src="https://github.com/user-attachments/assets/8f5811e4-4a06-43ac-b46c-0951c8c57967" />
+1. Established Allowed Back  
+2. Can TCP/1514,1515 to Wazuh  
+<img width="215" height="111" alt="image" src="https://github.com/user-attachments/assets/5d0231f2-ac02-4325-8490-c0c07f585986" />  
+<img width="495" height="245" alt="image" src="https://github.com/user-attachments/assets/8f5811e4-4a06-43ac-b46c-0951c8c57967" />  
 
 ### LAN-to-DMZ Requirements:
-1. Established Allowed Back
-2. tcp/80 allowed to nginx
-3. tcp/22 allowed to all
-4. DMZ from mgmt01
-<img width="467" height="132" alt="image" src="https://github.com/user-attachments/assets/918634a9-524d-44ea-bcd0-42509ad28e15" />  
-<img width="557" height="257" alt="image" src="https://github.com/user-attachments/assets/59ea2821-8a76-4d3a-962d-1826f8e22662" />
-<img width="406" height="98" alt="image" src="https://github.com/user-attachments/assets/0c699eb8-a7d4-4451-be50-ee345fd4d2c7" />
+1. Established Allowed Back  
+2. tcp/80 allowed to nginx  
+3. tcp/22 allowed to all  
+4. DMZ from mgmt01  
+<img width="467" height="132" alt="image" src="https://github.com/user-attachments/assets/918634a9-524d-44ea-bcd0-42509ad28e15" />     
+
+<img width="557" height="257" alt="image" src="https://github.com/user-attachments/assets/59ea2821-8a76-4d3a-962d-1826f8e22662" />  
+
+<img width="406" height="98" alt="image" src="https://github.com/user-attachments/assets/0c699eb8-a7d4-4451-be50-ee345fd4d2c7" />    
 
 
