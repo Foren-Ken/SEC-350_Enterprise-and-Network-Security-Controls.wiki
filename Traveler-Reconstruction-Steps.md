@@ -19,3 +19,19 @@ The following were done to check if it worked:
 `ipconfig /release`   
 `ipconfig /renew`  
 `ipconfig /all`  
+## SSH Keygen
+I had added the required functionality:  
+<img width="529" height="215" alt="image" src="https://github.com/user-attachments/assets/fa6367ae-7667-44de-878b-76d10eab4715" />  
+
+Using this, I had created a keypair:  
+<img width="501" height="158" alt="image" src="https://github.com/user-attachments/assets/61582507-bc0b-4d0c-909e-9b9aa63c2517" />  
+
+With this, I had SCPed the public key to the target device:  
+<img width="981" height="45" alt="image" src="https://github.com/user-attachments/assets/d981880a-5350-4c38-b3e9-8e7c6540ce58" />  
+
+I then SSHed into the device to move the key to the authorized keys folder: 
+<img width="478" height="85" alt="image" src="https://github.com/user-attachments/assets/0d5f0e00-0016-4819-8824-bd43e9c195ff" />  
+
+With this, I was able to SSH into the device without a password:  
+<img width="833" height="453" alt="image" src="https://github.com/user-attachments/assets/f0cc22fe-bfed-4890-a365-7c8bbae6441d" />
+
