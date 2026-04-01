@@ -51,3 +51,22 @@ DMZ -> LAN:
 
 LAN -> DMZ:   
 <img width="355" height="198" alt="image" src="https://github.com/user-attachments/assets/98160594-b468-4e94-92a1-b298faa47557" />
+
+## Setting up Active Directory
+This is, in the end, a domain controller. Therefore, I must create a domain to control. The following will be showing the creation of the Active Directory which will connect all the devices on the Domain.  
+1. Adding New Roles / Features:
+Clearly, adding an active directory would be a new feature (mainly since we don't have one) and this requires reviewing the "Add Roles and Features Wizard" found in the "Manage" menu found on the top bar. Simply go through this, selecting the server itself as the target (Unless you have another server to place this upon). In the Server Roles area, select "Active Directory Domain Services" & add the features.  
+<img width="780" height="558" alt="image" src="https://github.com/user-attachments/assets/7193907f-2f4d-40db-8782-8627150bc119" />
+
+Once selected and all the necessary items are automatically downloaded, simply keep heading to the next item. Once at the end, select "Install". Do note this may take a while:    
+<img width="377" height="42" alt="image" src="https://github.com/user-attachments/assets/0a40fa61-5ebb-4b1e-a498-9c5d51372473" />
+
+While it may seem finished, there are Post-Deployment Configurations. Accept them to finish the deployment:  
+<img width="352" height="187" alt="image" src="https://github.com/user-attachments/assets/27a279fa-602c-4473-bc9c-79088ebea733" />
+
+2. Configuring the Installed Feature
+Now in the main Server Manager menu, a new Server icon should have showed up with the text "AD DS". This is critical to creating the Active Directory. Click on it to enter the AD DS view.  
+<img width="554" height="279" alt="image" src="https://github.com/user-attachments/assets/d7acb323-fbd9-4460-a2f0-4e529b553f54" />  
+From this menu, simply 
+
+
