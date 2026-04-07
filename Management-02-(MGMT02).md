@@ -63,10 +63,7 @@ Once selected and all the necessary items are automatically downloaded, simply k
 
 While it may seem finished, there are Post-Deployment Configurations. Accept them to finish the deployment:  
 <img width="352" height="187" alt="image" src="https://github.com/user-attachments/assets/27a279fa-602c-4473-bc9c-79088ebea733" />
-Please review the following I created in 2025 on how to do this:
+Please review the following I created in 2025 on how to do this:  
 https://github.com/Foren-Ken/tech-journal/wiki/Domain-Name-Service-and-Active-Directory-Setup(Windows-Server-2019)  
-
-2. Configuring the Installed Feature
-
 
 
