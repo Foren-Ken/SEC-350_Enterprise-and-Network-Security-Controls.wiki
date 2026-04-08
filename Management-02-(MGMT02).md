@@ -62,8 +62,13 @@ Once selected and all the necessary items are automatically downloaded, simply k
 <img width="377" height="42" alt="image" src="https://github.com/user-attachments/assets/0a40fa61-5ebb-4b1e-a498-9c5d51372473" />
 
 While it may seem finished, there are Post-Deployment Configurations. Accept them to finish the deployment:  
-<img width="352" height="187" alt="image" src="https://github.com/user-attachments/assets/27a279fa-602c-4473-bc9c-79088ebea733" />
-Please review the following I created in 2025 on how to do this:  
+<img width="352" height="187" alt="image" src="https://github.com/user-attachments/assets/27a279fa-602c-4473-bc9c-79088ebea733" />  
+
+Please review the following I created in 2025 on how to do this:   
 https://github.com/Foren-Ken/tech-journal/wiki/Domain-Name-Service-and-Active-Directory-Setup(Windows-Server-2019)  
+
+Issues with setup:  
+Since this device does not have direct access to the internet. I had to use the RDP set up previously on Traveler to move the data. This was done by setting the local drive to be shared with the device which I had remotely desktop protocol-ed into. This had me installing the msi installer on the Traveler PC and copying it over. Then on the destination device, I had set up the software.   
+<img width="313" height="375" alt="image" src="https://github.com/user-attachments/assets/fb99812f-e26d-4a1d-9607-081dbd081693" />
 
 
