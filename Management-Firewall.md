@@ -75,7 +75,7 @@ There are two routers, this one and the edge router. Instead of NATing so many t
 |Rule 20|Allow if source is 172.16.150.10 and destination address 172.16.200.10 and destination port is 443,22/tcp|
 <img width="359" height="475" alt="image" src="https://github.com/user-attachments/assets/854b2c58-3e19-44df-bd20-3e6608daf6c8" />  
 
-In addition:
+In addition:  
 <img width="491" height="352" alt="image" src="https://github.com/user-attachments/assets/a44bd246-1733-4920-992d-40a40ad9474c" />
 
 
@@ -87,6 +87,6 @@ In addition:
 |Rule 20|Allow if destination is 172.16.150.0/24|
 <img width="376" height="341" alt="image" src="https://github.com/user-attachments/assets/102bd674-ed88-4736-be31-938aa21017ca" />  
 
-In Addition:
+In Addition:  
 <img width="479" height="352" alt="image" src="https://github.com/user-attachments/assets/fea1026a-20de-49cb-84c0-492e0028d21d" />
 
