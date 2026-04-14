@@ -53,3 +53,18 @@ The following was done:
 
 3. Opened the firewall to allow Zeek's access to the internet:  
 <img width="516" height="129" alt="image" src="https://github.com/user-attachments/assets/3b7af1e8-f394-4a39-96ad-4e3d33b89a84" />
+<img width="535" height="115" alt="image" src="https://github.com/user-attachments/assets/4964ac91-9760-495f-aa20-913365e12969" />
+
+4. Installation of NTP:  
+<img width="601" height="95" alt="image" src="https://github.com/user-attachments/assets/62eb403f-f901-49ab-959c-0083aeb22d5b" />
+
+5. Check installation of NTP:  
+<img width="546" height="168" alt="image" src="https://github.com/user-attachments/assets/994ca97b-d249-4cb7-87f1-97523766a0ef" />
+
+6. Install Zeek using the following commands (OLD VERSION OF ZEEK DUE TO OS):  
+echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_22.04/ /' | sudo tee /etc/apt/sources.list.d/security:zeek.list
+
+curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_22.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/zeek.gpg > /dev/null
+
+sudo apt update
+sudo apt install zeek
