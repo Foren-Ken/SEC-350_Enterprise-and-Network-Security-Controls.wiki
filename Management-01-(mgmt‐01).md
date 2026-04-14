@@ -46,7 +46,7 @@ Using the Proxmox noVNC is sometimes a pain, therefore Chrome Remote Desktop can
 We were tasked with adding Zeek, and changing this into a network monitor.  
 The following was done:  
 1. Updated the network plan to match the desired configurations.  
-<img width="865" height="373" alt="image" src="https://github.com/user-attachments/assets/285a1e5e-48ee-453c-80a8-dd6e78e633eb" />
+<img width="791" height="427" alt="image" src="https://github.com/user-attachments/assets/fbd62bfe-6caf-44dc-9f9d-02043b861d6e" />
 
 2. Changed the hostname to zeek-ken "hostnamectl set-hostname zeek-ken"  
 <img width="398" height="32" alt="image" src="https://github.com/user-attachments/assets/91e78410-8fc5-48b9-8d83-279292da25dd" />
