@@ -71,4 +71,13 @@ Issues with setup:
 Since this device does not have direct access to the internet. I had to use the RDP set up previously on Traveler to move the data. This was done by setting the local drive to be shared with the device which I had remotely desktop protocol-ed into. This had me installing the msi installer on the Traveler PC and copying it over. Then on the destination device, I had set up the software.   
 <img width="313" height="375" alt="image" src="https://github.com/user-attachments/assets/fb99812f-e26d-4a1d-9607-081dbd081693" />
 
+### Setting up DNS entry for Zeek:
+1. Access DNS Manager   
+<img width="489" height="205" alt="image" src="https://github.com/user-attachments/assets/675331b7-7c7e-4166-a27f-06dbf04d7883" />
+
+2. Create forward lookup zone for Zeek on MGMT Network:
+<img width="522" height="200" alt="image" src="https://github.com/user-attachments/assets/cf0dc8c5-6d82-4bb9-a892-3112fe93eebe" />
+
+3. Create reverse lookup zone:  
+<img width="530" height="177" alt="image" src="https://github.com/user-attachments/assets/3c4c0cad-17f8-4e09-9458-0ad413be0112" />
 
