@@ -41,3 +41,15 @@ Using the Proxmox noVNC is sometimes a pain, therefore Chrome Remote Desktop can
 2. Using the provided command from Google Chrome Remote Desktop and setting a pin:
 
 3. Open Chrome remote desktop using the app/web browser.
+
+### Zeek Installation
+We were tasked with adding Zeek, and changing this into a network monitor.  
+The following was done:  
+1. Updated the network plan to match the desired configurations.  
+<img width="865" height="373" alt="image" src="https://github.com/user-attachments/assets/285a1e5e-48ee-453c-80a8-dd6e78e633eb" />
+
+2. Changed the hostname to zeek-ken "hostnamectl set-hostname zeek-ken"  
+<img width="398" height="32" alt="image" src="https://github.com/user-attachments/assets/91e78410-8fc5-48b9-8d83-279292da25dd" />
+
+3. Opened the firewall to allow Zeek's access to the internet:  
+<img width="516" height="129" alt="image" src="https://github.com/user-attachments/assets/3b7af1e8-f394-4a39-96ad-4e3d33b89a84" />
