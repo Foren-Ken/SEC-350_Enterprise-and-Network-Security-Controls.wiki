@@ -103,3 +103,6 @@ Then doing the following:
 
 9. Deploying Zeek:  
 <img width="496" height="513" alt="image" src="https://github.com/user-attachments/assets/42e8b366-0cc2-4ba9-adef-e836cbd78b8e" />
+
+### Reflection on Zeek:
+Overall I find Zeek as a useful tool, though I believe we need more than one lab to understand how and why it works. I wonder what the results are like when in Promiscuous mode. Does it fill one directory with all the data (which I can see taking up all the storage on the server fast). 
