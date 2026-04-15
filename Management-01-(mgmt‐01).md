@@ -62,9 +62,44 @@ The following was done:
 <img width="546" height="168" alt="image" src="https://github.com/user-attachments/assets/994ca97b-d249-4cb7-87f1-97523766a0ef" />
 
 6. Install Zeek using the following commands (OLD VERSION OF ZEEK DUE TO OS):  
-echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_22.04/ /' | sudo tee /etc/apt/sources.list.d/security:zeek.list
 
-curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_22.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/zeek.gpg > /dev/null
+echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_22.04/ /' | sudo tee /etc/apt/sources.list.d/security:zeek.list  
+curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_22.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/zeek.gpg > /dev/null  
+sudo apt update  
+sudo apt install zeek  
+<img width="562" height="153" alt="image" src="https://github.com/user-attachments/assets/1e054017-17a2-44a5-99e2-ec2a383c2135" />
 
-sudo apt update
-sudo apt install zeek
+7. Set up Local Only config:  
+Initial Install:  
+<img width="552" height="76" alt="image" src="https://github.com/user-attachments/assets/deb8c9d5-9e38-43e7-a6c3-38c71dfb82ac" />   
+
+&    
+
+<img width="376" height="115" alt="image" src="https://github.com/user-attachments/assets/65d8d05b-9117-4c7b-ae46-bcd8ca705e76" />  
+
+
+Archiving original Zeek config:  
+<img width="569" height="76" alt="image" src="https://github.com/user-attachments/assets/9425f3dc-a1dd-44aa-9d7b-5f33a26f2c85" />  
+
+
+Create the following new:  
+<img width="735" height="351" alt="image" src="https://github.com/user-attachments/assets/03d99ede-88a2-4a2f-8eee-54137e7c38d0" />  
+
+
+Add the following to networks.cfg:  
+<img width="747" height="235" alt="image" src="https://github.com/user-attachments/assets/a17bb1aa-a604-4947-9b12-a4f6f67a5ba4" />  
+
+The following modification to /opt/zeek/share/zeek/site/local.zeek:  
+<img width="568" height="188" alt="image" src="https://github.com/user-attachments/assets/6cfdea6f-b114-4861-80ef-e168ef1cef34" />
+
+The following modification to /opt/zeek/etc/zeekctl.cfg:  
+<img width="411" height="170" alt="image" src="https://github.com/user-attachments/assets/76fbd577-bc14-4484-bd88-212cc7d6a8ba" />
+
+8. Adjusting Root's PATH:
+<img width="378" height="34" alt="image" src="https://github.com/user-attachments/assets/61112874-3572-407c-bd2b-0a9f9e43e577" />
+
+Then doing the following:  
+<img width="789" height="91" alt="image" src="https://github.com/user-attachments/assets/7321902b-29f1-41ba-b828-0e43cf9fd512" />
+
+9. Deploying Zeek:  
+<img width="496" height="513" alt="image" src="https://github.com/user-attachments/assets/42e8b366-0cc2-4ba9-adef-e836cbd78b8e" />
